@@ -74,7 +74,7 @@ export default async function LearnPage({ params }: Props) {
             <Link href={`/enseignant/cours/${course.id}`} className="font-medium underline">Retour à l&apos;édition</Link>
           </div>
         )}
-        {enrollment?.completed_at && (
+        {enrollment?.completed_at && done.size === items.length && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-card bg-gradient-to-r from-brand-deep to-brand p-5 text-white">
             <div>
               <p className="text-lg font-medium">Félicitations, vous avez terminé ce cours ! 🎉</p>

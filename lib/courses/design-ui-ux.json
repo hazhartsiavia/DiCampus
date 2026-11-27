@@ -1,0 +1,594 @@
+[
+  {
+    "title": "UX · Comprendre les enjeux de l’UX design",
+    "chapters": [
+      {
+        "title": "Chapitre 1 — Qu’est-ce que l’UX design ?",
+        "content": "### Objectifs du chapitre\n- Définir l’expérience utilisateur et l’UX design\n- Connaître les qualités d’une bonne expérience\n- Comprendre pourquoi l’UX est un enjeu pour les organisations\n### Définition\nL’expérience utilisateur (UX, pour *User eXperience*) désigne tout ce qu’une personne perçoit, ressent et pense avant, pendant et après l’utilisation d’un produit ou d’un service. Elle ne se limite pas à l’écran : elle inclut la découverte du service, l’inscription, l’usage quotidien, le contact avec le support client, et même la résiliation.\nL’expression a été popularisée dans les années 1990 par le chercheur en sciences cognitives Don Norman, qui voulait désigner l’ensemble de la relation entre une personne et un produit, au-delà de la seule interface.\nL’UX design est la démarche de conception qui vise à rendre cette expérience la meilleure possible. Le designer UX ne « décore » pas : il cherche à comprendre les besoins réels des utilisateurs, puis conçoit et vérifie des solutions qui y répondent.\n### Les qualités d’une bonne expérience\nLe spécialiste de l’architecture de l’information Peter Morville a proposé sept qualités, souvent représentées sous la forme d’une ruche (« UX honeycomb ») :\n| Qualité | Question à se poser |\n| Utile | Le produit répond-il à un vrai besoin ? |\n| Utilisable | Peut-on s’en servir facilement, sans erreur ? |\n| Désirable | Donne-t-il envie d’être utilisé ? Inspire-t-il une émotion positive ? |\n| Trouvable | Trouve-t-on facilement le produit, puis l’information recherchée à l’intérieur ? |\n| Accessible | Est-il utilisable par les personnes en situation de handicap ? |\n| Crédible | Inspire-t-il confiance ? |\n| Porteur de valeur | Apporte-t-il de la valeur à l’utilisateur ET à l’organisation ? |\n### Pourquoi l’UX est-elle un enjeu ?\n- Pour les utilisateurs : moins de frustration, de temps perdu et d’erreurs.\n- Pour les organisations : plus de conversions, de fidélité et de recommandations ; moins d’appels au support.\n- Pour les équipes projet : corriger un problème découvert sur une maquette coûte beaucoup moins cher que de le corriger après le développement.\nLe travail d’un UX designer Au quotidien, un UX designer alterne entre plusieurs activités : recherche utilisateur (entretiens, observations), analyse et synthèse, architecture de l’information, conception de parcours et de wireframes, prototypage, tests utilisateurs. Il travaille en étroite collaboration avec les développeurs, les chefs de produit et les designers UI.\n### Exemple\nAcheter un billet de train en ligne. L’expérience commence bien avant le paiement : trouver le site, comprendre les tarifs, choisir ses places, recevoir le billet, le retrouver sur son téléphone le jour du départ, être prévenu en cas de retard, se faire rembourser.\nUn site visuellement superbe mais qui n’envoie pas le billet sur le téléphone, ou qui rend le remboursement impossible, offre une mauvaise expérience utilisateur.\n### À retenir\n- L’UX couvre toute la relation entre une personne et un produit, pas seulement l’écran.\n- L’UX design consiste à comprendre les besoins, concevoir des solutions et les vérifier auprès des utilisateurs.\n- Une bonne UX est utile, utilisable, désirable, trouvable, accessible, crédible et porteuse de valeur."
+      },
+      {
+        "title": "Chapitre 2 — Faire la différence entre UX et UI",
+        "content": "### Objectifs du chapitre\n- Définir l’UI design\n- Distinguer clairement UX et UI\n- Comprendre leur complémentarité\n### L’UI : l’interface\nL’UI (*User Interface*, interface utilisateur) désigne la partie visible et manipulable d’un produit : mise en page, couleurs, typographies, icônes, boutons, champs de formulaire, animations. L’UI design consiste à concevoir ces éléments pour qu’ils soient cohérents, lisibles, esthétiques et conformes à l’identité de la marque.\n### Une analogie : le restaurant\nImaginez un restaurant. L’UI, c’est la décoration, la vaisselle, la présentation des assiettes et le design du menu. L’UX, c’est toute la soirée : la facilité de réservation, l’accueil, le temps d’attente, la clarté du menu, la qualité du service, le paiement, l’envie de revenir. Une belle décoration ne compense pas une heure d’attente.\n### Comparaison\nUX design UI design\n| Question centrale | Le produit répond-il au besoin, et le parcours est-il fluide ? | L’interface est-elle claire, cohérente et agréable à regarder ? |\n| Périmètre | Tout le parcours, y compris hors écran | Les écrans et leurs composants |\n| Livrables typiques | Personas, parcours utilisateurs, arborescence, wireframes, rapports de test | Maquettes graphiques, guide de style, bibliothèque de composants (design system) |\n| Compétences | Recherche, analyse, psychologie, conception d’interactions | Graphisme, typographie, couleur, mise en page, animation |\n### Deux disciplines complémentaires\nL’UI fait partie de l’expérience : une interface illisible dégrade l’UX. Mais une interface magnifique ne sauve pas un produit inutile ou un parcours confus. Dans les petites équipes, une même personne assure souvent les deux rôles ; dans les grandes organisations, ils sont généralement séparés et collaborent étroitement.\n### Exemple\nBonne UI, mauvaise UX : une application bancaire au design soigné, mais où il faut sept écrans pour faire un virement.\nBonne UX, UI modeste : un site administratif visuellement austère, mais où l’on trouve immédiatement le formulaire recherché et où on le remplit sans erreur.\n### À retenir\n- L’UI concerne l’apparence et les éléments de l’interface ; l’UX concerne l’ensemble de l’expérience.\n- L’UI est une composante de l’UX.\n- Les deux sont nécessaires : l’une ne remplace pas l’autre."
+      },
+      {
+        "title": "Chapitre 3 — La notion d’utilisabilité",
+        "content": "### Objectifs du chapitre\n- Définir l’utilisabilité\n- Connaître ses composantes et les heuristiques de Nielsen\n- Savoir comment la mesurer\n### Définition\nL’utilisabilité (ou usabilité) mesure la facilité avec laquelle des utilisateurs donnés atteignent leurs objectifs avec un produit. La norme ISO 9241-11 la définit à travers trois critères, toujours dans un contexte d’utilisation précis :\n- Efficacité : l’utilisateur parvient-il à atteindre son objectif ?\n- Efficience : avec quel effort (temps, nombre d’actions, erreurs) ?\n- Satisfaction : l’expérience est-elle vécue positivement ?\n### Les cinq composantes selon Jakob Nielsen\n| Composante | Signification |\n| Facilité d’apprentissage | Un nouvel utilisateur peut-il réaliser les tâches de base dès la première utilisation ? |\n| Efficience | Une fois le produit appris, les tâches sont-elles rapides à réaliser ? |\n| Mémorisation | Après une période sans usage, l’utilisateur retrouve-t-il facilement ses repères ? |\n| Erreurs | Les erreurs sont-elles rares, peu graves et faciles à corriger ? |\n| Satisfaction | L’utilisation est-elle agréable ? |\n### Les 10 heuristiques de Nielsen\nLes heuristiques sont des règles générales qui permettent d’évaluer rapidement une interface. Les dix proposées par Jakob Nielsen sont les plus utilisées :\n| 1. | Visibilité de l’état du système : informer l’utilisateur de ce qui se passe (chargement, confirmation |\nd’envoi).\n| 2. | Correspondance avec le monde réel : utiliser le vocabulaire et les repères des utilisateurs, pas le |\njargon interne.\n| 3. | Contrôle et liberté : permettre d’annuler, de revenir en arrière, de quitter facilement. |\n| 4. | Cohérence et standards : un même élément a toujours le même aspect et le même comportement ; |\nrespecter les conventions.\n| 5. | Prévention des erreurs : concevoir de façon à éviter les erreurs (ex. : désactiver les dates passées |\ndans un calendrier).\n| 6. | Reconnaissance plutôt que rappel : afficher les options plutôt que d’obliger à s’en souvenir. |\n| 7. | Flexibilité et efficience : proposer des raccourcis aux utilisateurs expérimentés sans gêner les |\ndébutants.\n| 8. | Design esthétique et minimaliste : ne montrer que l’information utile. |\n| 9. | Aide à la reconnaissance et à la correction des erreurs : messages clairs, qui expliquent le problème |\net la solution.\n10. Aide et documentation : une aide facile à trouver, orientée vers les tâches.\n### Mesurer l’utilisabilité\n- Taux de réussite des tâches lors d’un test utilisateur ;\n- Temps nécessaire pour réaliser une tâche ;\n- Nombre d’erreurs commises ;\n- Questionnaires standardisés, comme le SUS (*System Usability Scale*, 10 questions donnant un score sur 100).\n### Utilisabilité et accessibilité\nUn produit n’est réellement utilisable que s’il l’est par tous, y compris par les personnes en situation de handicap (visuel, auditif, moteur, cognitif). Les règles internationales WCAG et, en France, le RGAA fixent les critères d’accessibilité : contrastes suffisants, textes alternatifs pour les images, navigation au clavier, etc.\n### Exemple\nUn message d’erreur « Erreur 0x80041 » ne respecte pas l’heuristique 9. Une version utilisable serait :\n« Le numéro de téléphone doit contenir 10 chiffres. Exemple : 06 12 34 56 78. »\n### À retenir\n- L’utilisabilité repose sur l’efficacité, l’efficience et la satisfaction.\n- Les 10 heuristiques de Nielsen permettent une évaluation rapide d’une interface.\n- L’utilisabilité se mesure : taux de réussite, temps, erreurs, questionnaire SUS."
+      },
+      {
+        "title": "Chapitre 4 — L’éthique de l’UX designer",
+        "content": "### Objectifs du chapitre\n- Prendre conscience de la responsabilité du designer\n- Reconnaître les dark patterns\n- Intégrer vie privée, inclusion et sobriété dans sa pratique Un pouvoir d’influence Concevoir une interface, c’est orienter des comportements : ce qui est mis en avant, ce qui est proposé par défaut, ce qui est rendu facile ou difficile. Ce pouvoir peut servir les utilisateurs… ou les manipuler. L’UX designer a donc une responsabilité éthique : défendre l’intérêt des utilisateurs, même lorsqu’il entre en tension avec des objectifs commerciaux à court terme.\n### Les dark patterns\nLes dark patterns (ou « interfaces trompeuses ») sont des choix de conception qui poussent délibérément l’utilisateur à faire ce qu’il n’aurait pas fait en connaissance de cause. Exemples fréquents :\n| Pratique | Description |\n| Case pré-cochée | Une option payante ou l’inscription à une newsletter est cochée par défaut. |\n| Culpabilisation | Le bouton de refus est formulé pour faire honte : « Non merci, je n’aime pas faire des économies ». |\n| Piège à abonnement | S’abonner prend un clic, se désabonner exige un appel téléphonique ou un parcours caché. |\n| Fausse urgence | Compte à rebours ou « plus que 2 articles en stock » sans fondement réel. |\n| Coûts cachés | Des frais apparaissent seulement à la dernière étape du paiement. |\n| Consentement déséquilibré | Bouton « Tout accepter » très visible, refus caché derrière plusieurs écrans. |\n### Respecter la vie privée\nEn Europe, le RGPD impose de collecter le minimum de données nécessaires, d’obtenir un consentement libre et éclairé, et de permettre à chacun d’accéder à ses données ou de les supprimer. Le principe de protection de la vie privée dès la conception (*privacy by design*) demande d’intégrer ces exigences dès les premières maquettes, et non à la fin du projet.\n### Inclure tout le monde\nConcevoir de façon inclusive, c’est penser aux personnes en situation de handicap, aux personnes âgées, aux personnes peu à l’aise avec le numérique, à celles qui ont une connexion lente ou un téléphone ancien.\nL’accessibilité n’est pas une option : en France, elle est obligatoire pour de nombreux services.\n### Sobriété et attention\n- Économie de l’attention : le défilement infini, la lecture automatique ou les notifications excessives peuvent créer des usages compulsifs. Le designer doit se demander si ces mécanismes servent vraiment l’utilisateur.\n- Écoconception : un service plus léger (moins d’images lourdes, de vidéos automatiques, de fonctionnalités inutiles) consomme moins d’énergie et fonctionne mieux sur des appareils anciens. Le référentiel français RGESN propose des bonnes pratiques.\n### Exemple\nUn service de streaming permet de s’abonner en deux clics mais impose, pour résilier, cinq écrans successifs de « Êtes-vous sûr ? » avec des offres de rétention. Une conception éthique propose une résiliation aussi simple que l’abonnement, éventuellement avec une seule offre de rétention clairement refusable.\n### À retenir\n- Le designer influence les comportements : il en porte la responsabilité.\n- Les dark patterns trompent l’utilisateur ; ils nuisent à la confiance et sont parfois illégaux.\n- Vie privée, accessibilité et sobriété font partie d’une UX de qualité."
+      }
+    ],
+    "exercises": "## Chapitre 1 — Qu’est-ce que l’UX design ?\nChoisissez une application que vous utilisez tous les jours.\n1. Décrivez votre parcours complet, de la découverte de l’application à son usage actuel.\n2. Notez trois moments agréables et trois moments frustrants.\n3. Pour chaque frustration, indiquez quelle qualité de la « ruche » de Morville fait défaut.\n\n## Chapitre 2 — Faire la différence entre UX et UI\nChoisissez le site web d’une enseigne que vous connaissez.\n1. Listez cinq éléments relevant de l’UI (ex. : couleur des boutons, police).\n2. Listez cinq éléments relevant de l’UX (ex. : nombre d’étapes pour commander, clarté des frais de livraison).\n3. Selon vous, lequel des deux aspects est le plus réussi ? Justifiez.\n\n## Chapitre 3 — La notion d’utilisabilité\nÉvaluation heuristique : choisissez un formulaire en ligne (inscription, contact, réservation).\n1. Passez en revue les 10 heuristiques et notez chaque problème rencontré.\n2. Attribuez à chaque problème une gravité de 1 (cosmétique) à 4 (bloquant).\n3. Proposez une amélioration pour les trois problèmes les plus graves.\n\n## Chapitre 4 — L’éthique de l’UX designer\n1. Trouvez un exemple réel de dark pattern (capture d’écran à l’appui).\n2. Expliquez quel comportement il cherche à provoquer et en quoi il trompe l’utilisateur.\n3. Redessinez (sur papier ou avec un outil) une version honnête de cet écran.",
+    "quiz": [
+      {
+        "question": "Que désigne l’expérience utilisateur (UX) ?",
+        "options": [
+          "Uniquement l’apparence visuelle d’un site",
+          "L’ensemble des perceptions et réactions d’une personne avant, pendant et après l’usage d’un produit",
+          "Le code informatique d’une application",
+          "La stratégie marketing d’une entreprise"
+        ],
+        "answer": 1,
+        "explanation": "L’UX couvre toute la relation avec le produit, au-delà de l’écran."
+      },
+      {
+        "question": "Lequel de ces éléments relève principalement de l’UI ?",
+        "options": [
+          "Le nombre d’étapes pour passer commande",
+          "Le choix de la typographie et des couleurs des boutons",
+          "Les entretiens avec les utilisateurs",
+          "Le délai de remboursement"
+        ],
+        "answer": 1,
+        "explanation": "La typographie et les couleurs sont des éléments de l’interface."
+      },
+      {
+        "question": "Quels sont les trois critères de l’utilisabilité selon la norme ISO 9241-11 ?",
+        "options": [
+          "Beauté, rapidité, prix",
+          "Efficacité, efficience, satisfaction",
+          "Accessibilité, sécurité, performance",
+          "Simplicité, cohérence, originalité"
+        ],
+        "answer": 1,
+        "explanation": "Efficacité (atteindre l’objectif), efficience (avec quel effort), satisfaction."
+      },
+      {
+        "question": "Un indicateur de chargement qui s’affiche pendant l’envoi d’un formulaire illustre quelle heuristique ?",
+        "options": [
+          "Visibilité de l’état du système",
+          "Flexibilité et efficience",
+          "Aide et documentation",
+          "Design minimaliste"
+        ],
+        "answer": 0,
+        "explanation": "L’utilisateur est informé de ce qui se passe."
+      },
+      {
+        "question": "Qu’est-ce qu’un dark pattern ?",
+        "options": [
+          "Un thème sombre pour une interface",
+          "Un choix de conception qui manipule l’utilisateur à son détriment",
+          "Un motif graphique décoratif",
+          "Une erreur de programmation"
+        ],
+        "answer": 1,
+        "explanation": "Il pousse l’utilisateur à agir contre son intérêt ou sans en avoir conscience."
+      },
+      {
+        "question": "Le questionnaire SUS permet :",
+        "options": [
+          "de mesurer la vitesse de chargement d’un site",
+          "d’obtenir un score d’utilisabilité perçue sur 100",
+          "de vérifier la conformité RGPD",
+          "de recruter des participants"
+        ],
+        "answer": 1,
+        "explanation": "Le SUS comporte 10 questions et donne un score sur 100."
+      },
+      {
+        "question": "Le principe de « privacy by design » consiste à :",
+        "options": [
+          "ajouter une politique de confidentialité à la fin du projet",
+          "intégrer la protection des données dès le début de la conception",
+          "cacher les paramètres de confidentialité",
+          "collecter le maximum de données pour personnaliser le service"
+        ],
+        "answer": 1,
+        "explanation": "La vie privée est prise en compte dès les premières étapes."
+      },
+      {
+        "question": "Quelle affirmation est vraie ?",
+        "options": [
+          "Une belle UI garantit une bonne UX",
+          "L’UI est une composante de l’UX",
+          "UX et UI sont des synonymes",
+          "L’UX ne concerne que les applications mobiles"
+        ],
+        "answer": 1,
+        "explanation": "L’interface fait partie de l’expérience, mais ne la résume pas."
+      }
+    ],
+    "file": "UX-Design.pdf",
+    "intro": "### Introduction\n### À qui s’adresse ce support ?\nCe support s’adresse à des étudiants débutants en conception numérique : futurs développeurs, chefs de projet, graphistes, marketeurs ou toute personne amenée à participer à la création d’un site, d’une application ou d’un service en ligne. Aucun prérequis technique n’est nécessaire.\n### Objectifs pédagogiques\nÀ l’issue de ce cours, l’étudiant sera capable de :\n- expliquer ce qu’est l’UX design et le distinguer de l’UI design ;\n- évaluer l’utilisabilité d’une interface à l’aide de critères reconnus ;\n- identifier les pratiques de conception contraires à l’éthique (dark patterns) ;\n- adopter une démarche centrée sur l’utilisateur et construire un persona ;\n- appliquer des principes de simplicité, de conception mobile et d’affordance ;\n- mener une démarche de design thinking : recherche, prototypage et test utilisateur.\n### Organisation du cours\n| Partie 1               Comprendre les enjeux de l’UX 2               Concevoir pour les utilisateurs 3               Suivre le processus d’UX design | Thème design | Chapitres UX design · UX et UI · Utilisabilité · Éthique Approche centrée utilisateur · Simplicité · Mobile · Persona · Affordance Design thinking · Recherche utilisateur · Prototypage · Tests · Séance de test |\nChaque chapitre contient : des objectifs, des explications, au moins un exemple concret, un encadré « À retenir » et un exercice pratique. Chaque partie se termine par un quiz. Un projet de synthèse, un glossaire et les corrigés figurent en annexe.\n### Conseils pour bien apprendre\n- Suivez les chapitres dans l’ordre : chaque notion s’appuie sur les précédentes.\n- Pratiquez systématiquement : l’UX design s’apprend en observant et en testant, pas seulement en lisant.\n- Gardez un carnet d’observation : notez chaque jour une interface qui vous a facilité ou compliqué la vie, et pourquoi.\n- Travaillez en binôme pour les exercices de test : il est difficile d’évaluer objectivement son propre travail.\nNote pour l’enseignant Durée indicative : 18 à 24 heures de cours et travaux dirigés, plus le projet de synthèse.\nLes exercices peuvent être réalisés individuellement ou en petits groupes. Le cours en ligne d’origine (gratuit) peut être proposé aux étudiants en complément :\nhttps://openclassrooms.com/fr/courses/3013856-decouvrez-les-fondamentaux-de-l-ux-design"
+  },
+  {
+    "title": "UX · Concevoir pour les utilisateurs",
+    "chapters": [
+      {
+        "title": "Chapitre 5 — Se centrer sur l’utilisateur",
+        "content": "### Objectifs du chapitre\n- Comprendre la conception centrée utilisateur\n- Identifier ses propres biais\n- Développer son empathie et analyser le contexte d’usage\n### La conception centrée utilisateur\nLa conception centrée utilisateur (norme ISO 9241-210) place les besoins, les attentes et les limites des utilisateurs au cœur de chaque décision. Elle repose sur quatre principes :\n- comprendre explicitement les utilisateurs, leurs tâches et leur environnement ;\n- impliquer les utilisateurs tout au long de la conception ;\n- faire évoluer la solution par itérations, à partir de leurs retours ;\n- travailler en équipe pluridisciplinaire.\n### Vous n’êtes pas votre utilisateur\nLe piège le plus courant est de concevoir pour soi-même. Plusieurs biais nous y poussent :\n- Le biais de faux consensus : croire que les autres pensent et agissent comme nous.\n- La malédiction du savoir : une fois qu’on connaît un produit, on n’arrive plus à imaginer qu’il puisse être difficile à comprendre.\n- Le biais de confirmation : chercher uniquement les informations qui confirment nos idées.\n### Observer plutôt que supposer\nCe que les gens disent et ce qu’ils font diffère souvent. Une personne peut affirmer qu’elle lit toujours les conditions générales, puis les accepter en deux secondes. C’est pourquoi l’observation directe des comportements est plus fiable que les opinions déclarées.\n### Analyser le contexte d’usage\nPour chaque situation d’usage, posez-vous les questions suivantes :\n| Question | Exemple pour une application de transport |\n| Qui ? | Des voyageurs quotidiens, des touristes, des personnes âgées |\n| Pour quoi faire ? | Connaître le prochain passage, acheter un ticket |\n| Où ? | Sur un quai, en marchant, dans le bruit |\n| Quand ? | Aux heures de pointe, souvent pressé |\n| Avec quoi ? | Un smartphone tenu d’une main, parfois avec une connexion faible |\n### À retenir\n- Les décisions de conception reposent sur la connaissance des utilisateurs, pas sur l’intuition de l’équipe.\n- Observer les comportements est plus fiable que recueillir des opinions.\n- Le contexte d’usage (lieu, moment, équipement, état d’esprit) change tout."
+      },
+      {
+        "title": "Chapitre 6 — Concevoir un produit simple",
+        "content": "### Objectifs du chapitre\n- Comprendre la charge cognitive\n- Connaître des lois et stratégies de simplification\n- Appliquer la simplicité à un écran réel\n### Pourquoi la simplicité ?\nNotre attention et notre mémoire de travail sont limitées. Chaque élément affiché, chaque choix proposé, chaque mot à lire ajoute de la charge cognitive. Un produit simple n’est pas un produit pauvre : c’est un produit où l’essentiel est immédiatement accessible et où le superflu ne gêne pas.\n### Quelques lois utiles\n| Loi | Idée principale | Conséquence pour le design |\n| Loi de Hick | Plus il y a de choix, plus la décision prend du temps. | Limiter et regrouper les options. |\n| Loi de Fitts | Une cible grande et proche s’atteint plus vite. | Boutons principaux larges et bien placés. |\n| Loi de Jakob | Les utilisateurs passent la majorité de leur temps sur d’autres sites. | Respecter les conventions qu’ils connaissent déjà. |\n| Limites de la | On ne retient que quelques éléments | Découper l’information en petits |\n| mémoire de travail | à la fois. | blocs. |\n### Quatre stratégies de simplification\nLe designer Giles Colborne propose quatre stratégies, à appliquer dans cet ordre :\n| 1. | Supprimer : retirer ce qui n’est pas indispensable (fonctionnalités, champs, textes). |\n| 2. | Organiser : regrouper et hiérarchiser ce qui reste. |\n| 3. | Masquer : cacher les options avancées et ne les révéler que si besoin (divulgation progressive). |\n| 4. | Déplacer : confier la complexité au système (valeurs par défaut, remplissage automatique, détection |\nde la localisation).\n### Bonnes pratiques\n- Une action principale par écran, clairement mise en avant.\n- Une hiérarchie visuelle nette : titres, espacements, contrastes.\n- Des textes courts, concrets, écrits du point de vue de l’utilisateur (« Recevoir mon billet » plutôt que « Valider »).\n- Des valeurs par défaut intelligentes.\n### Exemple\nUn formulaire d’inscription demande 12 informations : civilité, nom, prénom, date de naissance, adresse complète, téléphone, e-mail, confirmation de l’e-mail, mot de passe, confirmation du mot de passe, profession, source de connaissance du site.\nAprès simplification : e-mail et mot de passe (avec bouton « afficher ») suffisent pour créer le compte.\nL’adresse sera demandée au moment de la première livraison, et la ville déduite du code postal.\n### À retenir\n- Simplifier, c’est réduire la charge cognitive, pas appauvrir le produit.\n- Supprimer, organiser, masquer, déplacer.\n- Respecter les conventions et mettre en avant une seule action principale."
+      },
+      {
+        "title": "Chapitre 7 — Créer pour l’utilisateur mobile",
+        "content": "### Objectifs du chapitre\n- Comprendre les contraintes du mobile\n- Appliquer l’approche « mobile first »\n- Connaître les règles d’ergonomie tactile\n### Les spécificités du mobile\nLe smartphone est devenu le premier moyen d’accès à Internet pour une grande partie de la population.\nMais l’usage mobile impose des contraintes particulières :\n- Petit écran : peu d’espace, donc des priorités claires.\n- Usage tactile : le doigt est moins précis qu’un pointeur de souris.\n- Usage interrompu : on utilise son téléphone en marchant, dans les transports, quelques secondes à la fois.\n- Connexion variable : réseau faible, forfait limité.\n- Souvent une seule main : le pouce ne couvre pas tout l’écran.\n### L’approche « mobile first »\nFormalisée par Luke Wroblewski, l’approche mobile first consiste à concevoir d’abord pour le plus petit écran, puis à enrichir l’interface pour les écrans plus grands. Cette contrainte oblige à identifier l’essentiel dès le départ.\n### Règles d’ergonomie tactile\n- Taille des zones tactiles : au moins 44 × 44 points (recommandation Apple) ou 48 × 48 dp (recommandation Google), avec un espacement suffisant.\n- Zone du pouce : placer les actions fréquentes dans le bas et le centre de l’écran, plus faciles à atteindre d’une main.\n- Navigation : une barre d’onglets en bas de l’écran rend les sections principales visibles ; le menu « hamburger » cache les options et réduit leur utilisation.\n- Saisie : afficher le clavier adapté (numérique pour un téléphone, avec « @ » pour un e-mail), proposer l’autocomplétion, limiter le texte à taper.\n- Gestes : un geste (balayage, appui long) n’est pas visible ; il doit toujours exister une alternative visible.\n- Performance : alléger les images et afficher rapidement le contenu principal.\n### Responsive design\nLe responsive design permet à une même page de s’adapter à toutes les tailles d’écran (colonnes qui se réorganisent, images qui se redimensionnent). Ce n’est pas seulement une question technique : il faut décider, pour chaque taille, quel contenu est prioritaire.\n### Exemple\nSur ordinateur, une page produit affiche à la fois les photos, la description, les avis et les produits similaires. Sur mobile, on privilégie : photo, prix, bouton « Ajouter au panier » toujours accessible en bas d’écran, puis description et avis repliables.\n### À retenir\n- Le mobile impose petit écran, tactile, usage interrompu et connexion variable.\n- Concevoir d’abord pour le mobile force à prioriser.\n- Zones tactiles suffisantes, actions dans la zone du pouce, clavier adapté."
+      },
+      {
+        "title": "Chapitre 8 — Définir un persona",
+        "content": "### Objectifs du chapitre\n- Comprendre ce qu’est un persona et à quoi il sert\n- Construire un persona à partir de données\n- Éviter les erreurs courantes\n### Définition\nUn persona est un portrait fictif mais réaliste qui représente un groupe d’utilisateurs partageant des objectifs et des comportements similaires. Popularisé par Alan Cooper à la fin des années 1990, il permet à toute l’équipe de garder en tête pour qui elle conçoit, et de trancher les débats (« Est-ce que Fatou utiliserait cette fonctionnalité ? »).\n### Contenu d’un persona\n- un prénom, une photo (ou illustration), un âge et une situation ;\n- son contexte de vie et d’usage ;\n- ses objectifs vis-à-vis du produit ;\n- ses frustrations et freins ;\n- ses comportements et habitudes numériques ;\n- une citation qui résume son état d’esprit.\nLes objectifs et comportements sont plus importants que les données démographiques : deux personnes d’âges très différents peuvent avoir exactement les mêmes besoins.\n### Construire un persona\n| 1. | Mener une recherche utilisateur (entretiens, observations, questionnaires). |\n| 2. | Repérer les comportements et objectifs récurrents. |\n| 3. | Regrouper les participants qui se ressemblent. |\n| 4. | Rédiger un persona par groupe (en général 3 à 5), et désigner un persona principal. |\n| 5. | Partager les personas avec l’équipe et les mettre à jour régulièrement. |\nFaute de temps pour une recherche, on peut créer des proto-personas fondés sur les connaissances de l’équipe, à condition de les présenter comme des hypothèses à vérifier.\n### Exemple\nFatou, 34 ans, infirmière en horaires décalés — Application de réservation de cours de sport\n- Contexte : vit en ville, travaille de nuit trois fois par semaine, planning qui change chaque mois.\n- Objectifs : réserver un cours en moins d’une minute, entre deux tâches ; annuler sans pénalité quand son planning change.\n- Frustrations : les applications qui imposent de créer un compte avant de voir les horaires ; les annulations payantes.\n- Habitudes : utilise son téléphone d’une main, souvent dans les transports ; active les notifications seulement pour les informations utiles.\n- Citation : « Je veux juste savoir s’il reste une place ce soir, sans remplir un questionnaire. » Erreurs fréquentes\n- Inventer un persona sans aucune donnée réelle.\n- Accumuler des détails inutiles (couleur préférée, marque de voiture) qui n’influencent pas la conception.\n- Utiliser des stéréotypes.\n- Créer des personas puis ne plus jamais s’y référer.\n### À retenir\n- Un persona représente un groupe d’utilisateurs réels, construit à partir de données.\n- Il met l’accent sur les objectifs, les frustrations et les comportements.\n- Il sert à prendre des décisions de conception tout au long du projet."
+      },
+      {
+        "title": "Chapitre 9 — Le principe d’affordance",
+        "content": "### Objectifs du chapitre\n- Définir l’affordance et les signifiants\n- Reconnaître les différents types d’affordance\n- Concevoir des éléments dont l’usage est évident\n### Définition\nLe terme affordance a été introduit par le psychologue James J. Gibson pour désigner les possibilités d’action qu’un objet offre à une personne : une chaise « invite » à s’asseoir, une poignée « invite » à tirer.\nDon Norman l’a ensuite appliqué au design.\nNorman distingue l’affordance (la possibilité réelle d’action) du signifiant (l’indice qui la rend perceptible).\nEn design d’interface, notre travail consiste surtout à créer de bons signifiants : faire en sorte que l’utilisateur comprenne, sans mode d’emploi, ce qu’il peut faire.\n### Types d’affordance dans les interfaces\n| Type | Description | Exemple |\n| Explicite | L’apparence ou le texte indique clairement l’action. | Un bouton « Télécharger » avec une icône de flèche vers le bas |\n| Conventionnelle | L’usage est compris grâce à une habitude partagée. | Un texte bleu souligné est un lien ; une loupe ouvre la recherche |\n| Cachée | L’action existe mais n’est révélée qu’en interagissant. | Un menu qui apparaît au survol ou au balayage |\n| Trompeuse | L’élément suggère une action qui n’existe pas. | Un texte souligné qui n’est pas un lien |\n### Principes associés (Don Norman)\n- Retour d’information (feedback) : chaque action doit produire une réaction visible (bouton qui change d’état, message de confirmation).\n- Correspondance (mapping) : la relation entre une commande et son effet doit être naturelle (un curseur qui monte augmente le volume).\n- Contraintes : limiter les actions possibles pour éviter les erreurs (bouton désactivé tant que le formulaire est incomplet).\n### Exemple\nUne porte vitrée équipée d’une grande poignée verticale invite à tirer… alors qu’il faut pousser. Ajouter l’inscription « Poussez » est un aveu d’échec : une simple plaque plate du côté où l’on pousse suffirait.\nÀ l’écran, c’est la même chose : si l’on doit expliquer qu’un élément est cliquable, c’est que son apparence ne le suggère pas assez.\n### À retenir\n- L’affordance est une possibilité d’action ; le signifiant la rend visible.\n- Un bon élément d’interface se comprend sans explication.\n- Feedback, correspondance et contraintes renforcent la compréhension."
+      }
+    ],
+    "exercises": "## Chapitre 5 — Se centrer sur l’utilisateur\nCarte d’empathie : choisissez un type d’utilisateur (ex. : étudiant cherchant un logement).\nDivisez une feuille en quatre zones : ce qu’il dit, ce qu’il pense, ce qu’il fait, ce qu’il ressent. Remplissez chaque zone après avoir interrogé au moins deux personnes correspondant à ce profil.\n\n## Chapitre 6 — Concevoir un produit simple\nChoisissez un écran surchargé (page d’accueil, formulaire, tableau de bord).\nAppliquez successivement les quatre stratégies et produisez une version simplifiée sur papier.\nPrésentez l’avant/après en justifiant chaque suppression.\n\n## Chapitre 7 — Créer pour l’utilisateur mobile\nPrenez la page d’accueil d’un site conçu pour ordinateur. Dessinez sa version mobile sur papier (format 9 × 16 cm environ).\nIndiquez par des numéros l’ordre de priorité des contenus et entourez la zone du pouce.\n\n## Chapitre 8 — Définir un persona\nPour un projet d’application de covoiturage entre étudiants :\n1. Interrogez trois étudiants sur leurs déplacements.\n2. Rédigez un persona sur une page en suivant la structure du chapitre.\n3. Listez trois décisions de conception que ce persona vous aide à prendre.\n\n## Chapitre 9 — Le principe d’affordance\n1. Photographiez trois objets du quotidien dont l’usage est évident et trois objets déroutants. Expliquez pourquoi.\n2. Sur une application de votre choix, repérez un élément à l’affordance faible (on ne sait pas qu’il est cliquable) et proposez une amélioration.",
+    "quiz": [
+      {
+        "question": "Que signifie l’expression « Vous n’êtes pas votre utilisateur » ?",
+        "options": [
+          "Le designer ne doit jamais utiliser le produit",
+          "Nos propres habitudes et connaissances ne reflètent pas celles des utilisateurs",
+          "Les utilisateurs ont toujours raison",
+          "Il faut copier les concurrents"
+        ],
+        "answer": 1,
+        "explanation": "Elle met en garde contre le biais de faux consensus et la malédiction du savoir."
+      },
+      {
+        "question": "Selon la loi de Hick :",
+        "options": [
+          "plus il y a de choix, plus la décision est longue",
+          "les grandes cibles sont plus faciles à atteindre",
+          "les utilisateurs préfèrent les couleurs vives",
+          "les textes longs sont mieux lus"
+        ],
+        "answer": 0,
+        "explanation": "Le temps de décision augmente avec le nombre d’options."
+      },
+      {
+        "question": "Quelle est la première des quatre stratégies de simplification ?",
+        "options": [
+          "Masquer",
+          "Déplacer",
+          "Supprimer",
+          "Organiser"
+        ],
+        "answer": 2,
+        "explanation": "On commence par retirer ce qui n’est pas indispensable."
+      },
+      {
+        "question": "Quelle taille minimale est recommandée pour une zone tactile ?",
+        "options": [
+          "Environ 10 × 10 points",
+          "Environ 20 × 20 points",
+          "Environ 44 × 44 points",
+          "Aucune recommandation"
+        ],
+        "answer": 2,
+        "explanation": "44 × 44 points (Apple) ou 48 × 48 dp (Google)."
+      },
+      {
+        "question": "L’approche « mobile first » consiste à :",
+        "options": [
+          "développer uniquement une application mobile",
+          "concevoir d’abord pour le petit écran, puis enrichir pour les grands",
+          "réduire la taille des textes sur mobile",
+          "cacher le menu sur mobile"
+        ],
+        "answer": 1,
+        "explanation": "Commencer par la contrainte la plus forte oblige à prioriser."
+      },
+      {
+        "question": "Sur quoi un persona doit-il principalement reposer ?",
+        "options": [
+          "L’imagination de l’équipe",
+          "Des données issues de la recherche utilisateur",
+          "Les souhaits du client",
+          "Des statistiques nationales uniquement"
+        ],
+        "answer": 1,
+        "explanation": "Un persona est construit à partir de données réelles ; sinon, c’est un proto- persona à valider."
+      },
+      {
+        "question": "Un texte souligné qui n’est pas un lien est un exemple d’affordance :",
+        "options": [
+          "explicite",
+          "conventionnelle",
+          "trompeuse",
+          "cachée"
+        ],
+        "answer": 2,
+        "explanation": "Il suggère une action qui n’existe pas."
+      },
+      {
+        "question": "Un bouton qui change de couleur et affiche « Envoyé ✓ » après un clic illustre le principe de :",
+        "options": [
+          "contrainte",
+          "retour d’information (feedback)",
+          "correspondance",
+          "divulgation progressive"
+        ],
+        "answer": 1,
+        "explanation": "L’utilisateur voit le résultat de son action."
+      }
+    ]
+  },
+  {
+    "title": "UX · Suivre le processus d’UX design",
+    "chapters": [
+      {
+        "title": "Chapitre 10 — L’approche « Design Thinking »",
+        "content": "### Objectifs du chapitre\n- Connaître les étapes du design thinking\n- Comprendre le modèle du double diamant\n- Formuler un problème et générer des idées\n### Définition\nLe design thinking est une démarche de résolution de problèmes inspirée des méthodes des designers.\nPopularisée par l’agence IDEO et la d.school de l’université Stanford, elle combine empathie envers les utilisateurs, créativité et expérimentation rapide.\n### Les cinq étapes\n| Étape | Objectif | Exemples d’activités |\n| 1. Empathie | Comprendre les utilisateurs et leur contexte | Entretiens, observations, cartes d’empathie |\n| 2. Définition | Formuler le bon problème à résoudre | Synthèse, personas, énoncé du problème |\n| 3. Idéation | Produire un maximum de solutions possibles | Brainstorming, Crazy 8, croquis |\n| 4. Prototypage | Rendre les idées concrètes et testables | Maquettes papier, wireframes, prototypes interactifs |\n| 5. Test | Confronter les prototypes aux utilisateurs | Tests utilisateurs, recueil de retours |\nCes étapes ne sont pas linéaires : un test peut révéler qu’on a mal défini le problème et renvoyer à l’étape 2. L’important est d’itérer.\n### Le double diamant\nLe Design Council britannique propose une représentation complémentaire : deux losanges successifs, chacun composé d’une phase d’ouverture (divergence) et d’une phase de resserrement (convergence).\n- Découvrir (diverger) : explorer largement le problème.\n- Définir (converger) : choisir le problème précis à traiter.\n- Développer (diverger) : explorer de nombreuses solutions.\n- Livrer (converger) : tester, choisir et mettre en œuvre la meilleure.\n### Formuler le problème\nUne bonne formulation oriente l’idéation sans imposer de solution. La forme « Comment pourrions-nous…\n? » est très utilisée. Par exemple : « Comment pourrions-nous aider les étudiants à trouver un covoiturage fiable pour rentrer le week-end ? » plutôt que « Comment créer une application de covoiturage ? ».\nRègles d’une bonne séance d’idéation\n- Ne pas juger les idées pendant leur production.\n- Viser la quantité : les bonnes idées émergent souvent après les évidentes.\n- Rebondir sur les idées des autres.\n- Encourager les idées audacieuses.\n- Rester centré sur le problème formulé.\nLa méthode Crazy 8 : plier une feuille en huit cases et dessiner huit idées différentes en huit minutes. Elle oblige à dépasser les premières idées.\n### À retenir\n- Design thinking : empathie, définition, idéation, prototypage, test — en boucle.\n- Double diamant : diverger puis converger, d’abord sur le problème, ensuite sur la solution.\n- Bien formuler le problème est aussi important que trouver la solution."
+      },
+      {
+        "title": "Chapitre 11 — Commencer par la recherche utilisateur",
+        "content": "### Objectifs du chapitre\n- Connaître les principales méthodes de recherche\n- Préparer et mener un entretien\n- Synthétiser les résultats\n### Pourquoi commencer par la recherche ?\nConcevoir sans recherche, c’est parier sur des hypothèses. La recherche utilisateur permet de comprendre les besoins réels, de découvrir des problèmes insoupçonnés et d’éviter de développer des fonctionnalités inutiles.\n### Panorama des méthodes\n| Méthode | Type | Utile pour |\n| Entretien individuel | Qualitatif | Comprendre les motivations, les habitudes, les frustrations |\n| Observation (sur le terrain) | Qualitatif, comportemental | Voir ce que les gens font réellement, dans leur contexte |\n| Questionnaire | Quantitatif | Mesurer l’ampleur d’un phénomène sur un grand nombre de personnes |\n| Analyse d’audience | Quantitatif, | Savoir où les utilisateurs abandonnent un |\n| (analytics) | comportemental | parcours |\n| Tri de cartes | Qualitatif / quantitatif | Organiser les rubriques d’un site selon la logique des utilisateurs |\n| Analyse concurrentielle | Exploratoire | Repérer les conventions et les bonnes idées du secteur |\nLes méthodes qualitatives expliquent le « pourquoi » ; les méthodes quantitatives mesurent le « combien ». Elles sont complémentaires.\n### Mener un entretien\n| 1. | Définir l’objectif : que veut-on apprendre ? |\n| 2. | Recruter 5 à 8 participants représentatifs. |\n| 3. | Rédiger un guide d’entretien : introduction, questions générales, questions sur des expériences |\nprécises, conclusion.\n| 4. | Poser des questions ouvertes : « Racontez-moi la dernière fois que… » plutôt que « Aimez-vous… ? ». |\n| 5. | Éviter les questions orientées : « Ne trouvez-vous pas que c’est compliqué ? » influence la réponse. |\n| 6. | Creuser : « Pourquoi ? », « Pouvez-vous me donner un exemple ? ». |\n| 7. | Écouter davantage que parler, et accepter les silences. |\n| 8. | Demander le consentement pour l’enregistrement et anonymiser les données. |\n### Synthétiser les résultats\n- Diagramme d’affinités : noter chaque observation sur un post-it, puis regrouper les post-its par thèmes.\n- Insights : formuler les enseignements clés (« Les étudiants font davantage confiance à un conducteur recommandé par un ami qu’à une note anonyme »).\n- Parcours utilisateur (*customer journey map*) : représenter les étapes vécues par l’utilisateur, ses actions, ses émotions et ses points de friction.\n### Exemple\nQuestion fermée et orientée : « Utiliseriez-vous une application pour réserver la cantine ? » (presque tout le monde répond oui).\nQuestion ouverte et factuelle : « Racontez-moi comment s’est passé votre déjeuner hier, du moment où vous avez quitté la classe. » (on découvre la file d’attente, le manque de places, le menu inconnu à l’avance…).\n### À retenir\n- La recherche réduit les risques en remplaçant les hypothèses par des faits.\n- Qualitatif = comprendre ; quantitatif = mesurer.\n- Un bon entretien repose sur des questions ouvertes, factuelles et non orientées."
+      },
+      {
+        "title": "Chapitre 12 — Les bonnes pratiques de prototypage",
+        "content": "### Objectifs du chapitre\n- Connaître les niveaux de fidélité d’un prototype\n- Choisir le bon niveau selon l’objectif\n- Appliquer les bonnes pratiques\n### Qu’est-ce qu’un prototype ?\nUn prototype est une représentation simplifiée d’un produit qui permet de tester une idée avant de la développer. Il peut aller d’un croquis sur papier à une maquette interactive presque identique au produit final.\n### Les niveaux de fidélité\n| Niveau | Description | Avantages | Limites |\n| Croquis / papier | Dessins à main levée des écrans | Très rapide, aucune compétence requise, facile à jeter | Peu réaliste |\n| Wireframe (basse | Structure en niveaux de | Concentre l’attention sur | Ne teste pas l’aspect |\n| fidélité) | gris, sans graphisme | l’organisation et le contenu | visuel |\n| Maquette (haute | Rendu graphique final, | Valide l’identité visuelle | Plus long à produire et |\n| fidélité) | statique |  | à modifier |\n| Prototype interactif | Écrans cliquables simulant les parcours | Proche de l’expérience réelle, idéal pour les tests | Demande du temps et un outil dédié |\n### Bonnes pratiques\n- Commencer en basse fidélité : plus un prototype semble « fini », moins on ose le remettre en cause.\n- Prototyper ce que l’on veut tester : inutile de tout concevoir si l’on teste uniquement le parcours de paiement.\n- Utiliser du contenu réaliste : le faux texte (« lorem ipsum ») masque les problèmes de longueur et de compréhension.\n- Couvrir des parcours complets : du point de départ à l’objectif final.\n- Rester cohérent : réutiliser les mêmes composants (boutons, champs) ; c’est le principe du design system.\n- Accepter de jeter : un prototype est un outil d’apprentissage, pas une œuvre.\nOutils Papier et crayon restent excellents au départ. Pour le numérique : Figma (très répandu), Penpot (libre et open source), Balsamiq (wireframes rapides), ou les outils intégrés aux suites de design. L’outil compte moins que la démarche.\n### Exemple\nUne équipe hésite entre deux organisations du menu d’une application. Plutôt que de développer les deux, elle dessine deux prototypes papier en une heure et les teste avec cinq personnes. Une des versions fait échouer trois participants sur cinq : la décision est prise en une demi-journée.\n### À retenir\n- Le prototype sert à apprendre vite et à moindre coût.\n- Le niveau de fidélité dépend de ce que l’on veut tester.\n- Contenu réaliste, parcours complets, composants cohérents."
+      },
+      {
+        "title": "Chapitre 13 — Tester régulièrement ses prototypes",
+        "content": "### Objectifs du chapitre\n- Comprendre l’intérêt de tests fréquents\n- Connaître les différents types de tests\n- Prioriser les problèmes découverts\n### Pourquoi tester tôt et souvent ?\nPlus un problème est découvert tard, plus il coûte cher à corriger. Tester à chaque itération, même avec un prototype papier, permet de corriger la trajectoire en continu. Tester n’est pas une étape finale : c’est un réflexe tout au long du projet.\n### Combien de participants ?\nJakob Nielsen a montré qu’environ cinq participants suffisent pour découvrir la majorité des problèmes d’utilisabilité d’une interface pour un profil d’utilisateurs donné. Il vaut donc mieux faire plusieurs petits tests successifs qu’un seul grand test. Si le produit s’adresse à des profils très différents, il faut tester avec quelques personnes de chaque profil.\nTypes de tests\n| Type | Principe | Quand l’utiliser |\n| Test modéré | Un animateur guide la séance et observe en direct. | Pour comprendre en profondeur les difficultés |\n| Test non modéré | Le participant réalise les tâches seul, via une plateforme qui enregistre. | Pour tester rapidement avec plus de personnes |\n| Test « guérilla » | Tester quelques minutes avec des personnes rencontrées dans un lieu public. | Pour obtenir un retour rapide et peu coûteux |\n| Test des 5 secondes | Montrer un écran 5 secondes, puis demander ce qui a été retenu. | Pour vérifier la clarté du message principal |\n| Test du premier clic | Observer où l’utilisateur clique en premier pour une tâche donnée. | Pour valider la navigation |\n| Test A/B | Comparer deux versions sur un grand nombre d’utilisateurs réels. | Pour arbitrer entre deux variantes d’un produit en ligne |\n### Prioriser les problèmes\n| Gravité | Description | Action |\n| 4 — Bloquant | L’utilisateur ne peut pas terminer la tâche. | Corriger en priorité absolue |\n| 3 — Majeur | L’utilisateur termine avec beaucoup de difficultés. | Corriger rapidement |\n| 2 — Mineur | Gêne ou ralentissement léger. | Corriger si possible |\n| 1 — Cosmétique | Problème de détail, sans impact sur la réussite. | Corriger quand il y a du temps |\n### À retenir\n- Tester tôt, souvent, avec peu de participants à chaque fois.\n- Choisir le type de test en fonction de la question posée.\n- Classer les problèmes par gravité pour décider quoi corriger d’abord."
+      },
+      {
+        "title": "Chapitre 14 — Mener une séance de test utilisateur",
+        "content": "### Objectifs du chapitre\n- Préparer une séance de test\n- Animer la séance sans influencer le participant\n- Analyser et restituer les résultats\n### Avant la séance : préparer\n| 1. | Fixer les objectifs : que veut-on vérifier ? (ex. : « Les utilisateurs trouvent-ils comment annuler une |\nréservation ? »)\n| 2. | Rédiger des scénarios réalistes : décrire une situation et un but, sans indiquer le chemin. Écrire « |\nVous ne pouvez finalement pas venir à votre cours de jeudi. Faites en sorte de ne pas être pénalisé. » plutôt que « Cliquez sur Mes réservations puis Annuler ».\n| 3. | Recruter des participants correspondant aux personas (ni collègues, ni membres de l’équipe). |\n| 4. | Préparer le matériel : prototype, appareil, enregistrement, formulaire de consentement, grille |\nd’observation.\n| 5. | Faire un test pilote avec un collègue pour vérifier que tout fonctionne. |\n### Pendant la séance : animer\n- Accueillir et rassurer : « Nous testons le produit, pas vous. Il n’y a pas de mauvaise réponse. »\n- Demander de penser à voix haute : le participant décrit ce qu’il cherche, ce qu’il voit, ce qu’il pense.\n- Ne pas aider et ne pas expliquer l’interface, même si le participant est bloqué (sauf blocage total, que l’on note).\n- Relancer de façon neutre : « Qu’attendez-vous qu’il se passe ? », « Que cherchez-vous en ce moment ? ».\n- Retourner les questions : si le participant demande « Je dois cliquer ici ? », répondre « Que feriez- vous si vous étiez seul ? ».\n- Un observateur prend des notes pendant que l’animateur se concentre sur le participant.\n- Conclure par quelques questions générales (impression globale, questionnaire SUS) et remercier.\n### Exemple de déroulé (45 minutes)\n| Durée | Étape |\n| 5 min | Accueil, consentement, explications |\n| 5 min | Questions sur les habitudes du participant |\n| 25 min | Réalisation de 3 à 5 scénarios, en pensant à voix haute |\n| 5 min | Questionnaire et questions de conclusion |\n| 5 min | Remerciements ; débriefing de l’équipe juste après le départ du participant |\n### Après la séance : analyser et restituer\nJuste après chaque séance, l’équipe note à chaud ses principales observations. Une fois toutes les séances terminées, on regroupe les problèmes, on compte combien de participants les ont rencontrés et on leur attribue une gravité. Le rapport présente, pour chaque problème :\n- la description du problème ;\n- la preuve (citation, capture, nombre de participants concernés) ;\n- la gravité ;\n- une recommandation de correction.\nLe rapport doit aussi mentionner ce qui fonctionne bien, afin de ne pas le modifier par erreur.\n### À retenir\n- Des objectifs clairs et des scénarios réalistes qui ne donnent pas la solution.\n- Pendant la séance : observer, faire penser à voix haute, ne jamais aider.\n- Restituer des problèmes prouvés, classés par gravité et accompagnés de recommandations."
+      }
+    ],
+    "exercises": "## Chapitre 10 — L’approche « Design Thinking »\nEn groupe de 3 ou 4 : à partir du thème « la pause déjeuner à l’école », formulez trois questions « Comment pourrions-nous… ? », choisissez-en une, puis réalisez individuellement un Crazy 8. Mettez les idées en commun et votez pour les deux plus prometteuses.\n\n## Chapitre 11 — Commencer par la recherche utilisateur\n1. Rédigez un guide d’entretien de 10 questions sur le thème « faire ses courses alimentaires ».\n2. Faites relire votre guide par un camarade, qui repérera les questions fermées ou orientées.\n3. Menez deux entretiens de 20 minutes et réalisez un diagramme d’affinités à partir de vos notes.\n\n## Chapitre 12 — Les bonnes pratiques de prototypage\nPour le persona créé au chapitre 8, réalisez un prototype papier de 4 à 6 écrans couvrant un parcours complet (ex. : trouver et réserver un trajet). Transformez-le ensuite en wireframes avec l’outil de votre choix.\n\n## Chapitre 13 — Tester régulièrement ses prototypes\nRéalisez un test guérilla de votre prototype (chapitre 12) avec trois personnes extérieures au cours.\nNotez chaque problème observé, attribuez-lui une gravité et modifiez votre prototype en conséquence.\n\n## Chapitre 14 — Mener une séance de test utilisateur\nEn binôme : rédigez le script complet d’une séance (accueil, 3 scénarios, questions finales) pour votre prototype. Menez deux séances, l’un animant, l’autre observant, puis inversez les rôles. Rédigez un rapport de deux pages.",
+    "quiz": [
+      {
+        "question": "Quel est l’ordre des étapes du design thinking ?",
+        "options": [
+          "Idéation, test, empathie, définition, prototypage",
+          "Empathie, définition, idéation, prototypage, test",
+          "Prototypage, test, définition, empathie, idéation",
+          "Définition, empathie, test, idéation, prototypage"
+        ],
+        "answer": 1,
+        "explanation": "Ces étapes se répètent en boucle selon les résultats des tests."
+      },
+      {
+        "question": "Dans le double diamant, la phase « Définir » est une phase de :",
+        "options": [
+          "divergence",
+          "convergence",
+          "développement",
+          "livraison"
+        ],
+        "answer": 1,
+        "explanation": "On resserre l’exploration pour choisir le problème précis à traiter."
+      },
+      {
+        "question": "Laquelle de ces questions est la mieux formulée pour un entretien ?",
+        "options": [
+          "« Vous trouvez ce site compliqué, n’est-ce pas ? »",
+          "« Aimeriez-vous une nouvelle fonctionnalité ? »",
+          "« Racontez-moi la dernière fois que vous avez réservé un voyage. »",
+          "« Utilisez-vous souvent Internet ? »"
+        ],
+        "answer": 2,
+        "explanation": "Elle est ouverte, factuelle et non orientée."
+      },
+      {
+        "question": "À quoi sert un diagramme d’affinités ?",
+        "options": [
+          "À mesurer la vitesse d’un site",
+          "À regrouper les observations de recherche par thèmes",
+          "À choisir une palette de couleurs",
+          "À planifier le développement"
+        ],
+        "answer": 1,
+        "explanation": "Il aide à faire émerger les enseignements clés."
+      },
+      {
+        "question": "Pourquoi commencer par un prototype basse fidélité ?",
+        "options": [
+          "Parce qu’il est plus beau",
+          "Parce qu’il est rapide à produire et qu’on ose davantage le remettre en cause",
+          "Parce que les utilisateurs préfèrent le papier",
+          "Parce qu’il remplace le développement"
+        ],
+        "answer": 1,
+        "explanation": "Un prototype simple permet d’apprendre vite à moindre coût."
+      },
+      {
+        "question": "Combien de participants suffisent généralement pour repérer la majorité des problèmes d’utilisabilité, pour un profil donné ?",
+        "options": [
+          "Environ 5",
+          "Environ 50",
+          "Environ 500",
+          "Un seul"
+        ],
+        "answer": 0,
+        "explanation": "Mieux vaut plusieurs petits tests successifs qu’un seul grand test."
+      },
+      {
+        "question": "Pendant un test, le participant demande : « Je dois cliquer ici ? ». Que répondre ?",
+        "options": [
+          "« Oui, c’est ça. »",
+          "« Non, c’est le bouton à droite. »",
+          "« Que feriez-vous si vous étiez seul ? »",
+          "Ne rien dire et passer au scénario suivant"
+        ],
+        "answer": 2,
+        "explanation": "On retourne la question pour ne pas influencer le participant."
+      },
+      {
+        "question": "Quel scénario de test est le mieux rédigé ?",
+        "options": [
+          "« Cliquez sur Profil puis sur Modifier l’adresse. »",
+          "« Vous venez de déménager. Faites en sorte que votre prochaine commande arrive chez vous. »",
+          "« Testez la page Profil. »",
+          "« Trouvez le bouton bleu. »"
+        ],
+        "answer": 1,
+        "explanation": "Il décrit une situation et un objectif, sans indiquer le chemin."
+      }
+    ],
+    "project": "Sujet : concevoir une application mobile qui aide les étudiants de votre établissement à résoudre un problème de leur quotidien (logement, déplacements, repas, révisions, vie associative…).\nOrganisation : groupes de 3 ou 4, sur 4 à 6 semaines.\n### Livrables attendus :\n| 1. | Un compte rendu de recherche : au moins 5 entretiens, un diagramme d’affinités et 5 insights. |\n| 2. | Deux personas et un parcours utilisateur pour le persona principal. |\n| 3. | Une formulation du problème au format « Comment pourrions-nous… ? ». |\n| 4. | Les résultats d’une séance d’idéation (Crazy 8 de chaque membre). |\n| 5. | Un prototype papier, puis un prototype interactif d’au moins 8 écrans. |\n| 6. | Un rapport de test utilisateur (au moins 5 participants) et la version corrigée du prototype. |\n| 7. | Une soutenance orale de 15 minutes. |\n| Critère d’évaluation | Points |\n| Qualité de la recherche et des personas (fondés sur des données) | 4 |\n| Pertinence de la formulation du problème et de l’idéation | 3 |\n| Qualité du prototype (simplicité, mobile, affordance, utilisabilité) | 5 |\n| Rigueur du test utilisateur et des améliorations apportées | 4 |\n| Prise en compte de l’éthique et de l’accessibilité | 2 |\n| Qualité de la soutenance | 2 |\n| Total | 20 |",
+    "resources": "## Glossaire\n| Terme | Définition |\n| Accessibilité | Capacité d’un produit à être utilisé par tous, y compris les personnes en situation de handicap. |\n| Affordance | Possibilité d’action qu’un objet suggère par sa forme ou son apparence. |\n| Charge cognitive | Effort mental nécessaire pour comprendre et utiliser une interface. |\n| Dark pattern | Choix de conception qui manipule l’utilisateur à son détriment. |\n| Design system | Ensemble de composants, de règles et de styles réutilisables garantissant la cohérence d’un produit. |\n| Design thinking | Démarche itérative de résolution de problèmes : empathie, définition, idéation, prototypage, test. |\n| Heuristique | Règle générale servant à évaluer rapidement une interface. |\n| Insight | Enseignement clé issu de la recherche, qui éclaire un besoin ou un comportement. |\n| Itération | Cycle de conception, test et amélioration, répété plusieurs fois. |\n| Parcours utilisateur | Représentation des étapes, actions, émotions et points de friction vécus par un utilisateur. |\n| Persona | Portrait fictif et réaliste représentant un groupe d’utilisateurs. |\n| Prototype | Représentation simplifiée d’un produit servant à tester une idée. |\n| Signifiant | Indice visible qui indique comment utiliser un élément. |\n| UI | Interface utilisateur : partie visible et manipulable d’un produit. |\n| Utilisabilité | Facilité avec laquelle des utilisateurs atteignent leurs objectifs : efficacité, efficience, satisfaction. |\n| UX | Expérience utilisateur : ensemble des perceptions et réactions liées à l’usage d’un produit ou service. |\n| Wireframe | Schéma simplifié d’un écran montrant sa structure, sans graphisme. |\n\n## Pour aller plus loin\n- Cours en ligne gratuit (OpenClassrooms) : « Découvrez les fondamentaux de l’UX design ».\n- Don Norman, *The Design of Everyday Things* (traduit en français sous le titre *Le design des objets du quotidien*).\n- Steve Krug, *Don’t Make Me Think* (traduit en français).\n- Nielsen Norman Group (nngroup.com) : articles de référence sur l’utilisabilité (en anglais).\n- Laws of UX (lawsofux.com) : les grandes lois de psychologie appliquées au design (en anglais).\n- Référentiel général d’amélioration de l’accessibilité (RGAA) et référentiel d’écoconception (RGESN) :\nsites officiels de l’administration française."
+  },
+  {
+    "title": "UI · Les fondations de l’UI",
+    "chapters": [
+      {
+        "title": "Chapitre 1 — Le monde de l’UX et de l’UI",
+        "content": "### Objectifs du chapitre\n- Situer l’UI design par rapport à l’UX design\n- Connaître les métiers et la place de l’UI dans le processus\n- Découvrir les outils de conception d’interface\n### Deux métiers complémentaires\nL’UX designer cherche à résoudre le bon problème : il étudie les utilisateurs, organise l’information, conçoit les parcours et vérifie par des tests que la solution fonctionne. L’UI designer donne à cette solution sa forme visible : couleurs, typographie, icônes, composants, espacements, animations. Son objectif est que l’interface soit lisible, cohérente, accessible et fidèle à l’identité de la marque.\nUne comparaison avec le cinéma aide à fixer les idées : l’UX correspond au scénario et au découpage (que se passe-t-il, dans quel ordre, pourquoi ?), l’UI à la photographie, aux décors et aux costumes (comment le spectateur le voit-il ?). Un beau film au scénario incohérent déçoit, et un bon scénario mal filmé perd son public.\n### Des frontières variables\nSelon la taille et la culture de l’entreprise, les deux rôles sont tenus par deux personnes distinctes ou par une seule. On rencontre aussi le titre de Product Designer, qui couvre à la fois l’UX, l’UI et une partie de la stratégie produit. Ce qui compte, c’est la collaboration étroite entre design, développement et produit.\n### Faut-il savoir coder ?\nUn UI designer n’a pas besoin d’être développeur, mais des bases en HTML et CSS sont un réel atout :\n- comprendre les contraintes du support (tailles d’écran, comportement des textes, performances) ;\n- concevoir des interfaces réalistes, que l’on peut effectivement développer ;\n- parler le même langage que les développeurs (marges, padding, flexbox, états) ;\n- être plus attractif sur le marché du travail.\n### La place de l’UI dans le processus\nLe processus de conception n’est pas linéaire : recherche, idéation, prototypage et tests s’enchaînent en boucle. Le travail visuel détaillé intervient généralement après que la structure a été validée sur des wireframes. Commencer trop tôt par les couleurs et les polices détourne l’attention des vraies questions (le parcours est-il compris ?). Le travail d’UI se poursuit ensuite pendant le développement, en dialogue avec l’équipe technique.\n### Les outils\n| Outil | Points forts | Points de vigilance |\n| Figma | Fonctionne dans le navigateur (Windows, Mac, Linux), collaboration en temps réel, prototypage intégré, très répandu en entreprise | Fonctions avancées payantes ; fichiers hébergés en ligne |\n| Penpot | Libre et open source, gratuit, basé sur les standards du web (SVG, CSS) | Écosystème de ressources plus réduit |\n| Sketch | Historiquement pionnier du design d’interface, riche en extensions | Uniquement sur Mac |\n| Adobe XD | Familier pour les utilisateurs de la suite Adobe | Plus développé activement par Adobe : déconseillé pour débuter |\n| Outils de prototypage avancé (ProtoPie, Framer…) | Animations et interactions très réalistes | Utiles en complément, pas indispensables pour débuter |\nLes outils évoluent vite, mais leurs principes sont très proches : qui en maîtrise un apprend facilement les autres. Le plus important reste la démarche et la culture visuelle.\n### À retenir\n- L’UX conçoit la solution, l’UI lui donne sa forme visible ; les deux collaborent en permanence.\n- Des bases en HTML/CSS facilitent le dialogue avec les développeurs.\n- Le travail visuel détaillé vient après la validation de la structure."
+      },
+      {
+        "title": "Chapitre 2 — Les bénéfices des design systems",
+        "content": "### Objectifs du chapitre\n- Définir un design system et ses composantes\n- Comprendre ses bénéfices pour l’équipe et les utilisateurs\n- Connaître des exemples de référence\n### Définition\nUn design system est l’ensemble des règles, des éléments visuels et des composants réutilisables qui garantissent la cohérence d’un ou plusieurs produits. C’est à la fois une boîte à outils pour les designers, une bibliothèque de code pour les développeurs et une source de vérité partagée.\n### Ses composantes\n| Composante | Contenu |\n| Principes | Les valeurs qui guident les décisions (ex. : « clair avant d’être joli », « accessible à tous ») |\n| Design tokens | Les valeurs de base nommées : couleurs, tailles de texte, espacements, rayons des coins, ombres (ex. : couleur-primaire = #1A5FD6) |\n| Composants | Les éléments d’interface réutilisables : boutons, champs, cartes, menus, alertes, avec tous leurs états |\n| Règles d’usage | Quand et comment utiliser chaque composant, avec des exemples à faire et à ne pas faire |\n| Contenu éditorial | Le ton, le vocabulaire, les règles d’écriture des messages |\n| Code | L’implémentation des composants, synchronisée avec la bibliothèque de design |\n### Pourquoi en créer un ?\n- Cohérence : un bouton a le même aspect et le même comportement partout ; l’utilisateur apprend une fois.\n- Rapidité : on assemble des composants existants au lieu de tout redessiner.\n- Qualité et accessibilité : les bonnes pratiques (contrastes, focus clavier) sont intégrées une fois pour toutes.\n- Collaboration : designers et développeurs partagent le même vocabulaire.\n- Maintenance : modifier un token (ex. : la couleur primaire) met à jour tout le produit.\n### Exemples publics\n- Système de design de l’État (DSFR) : utilisé par les sites publics français, très bon exemple d’accessibilité.\n- Material Design (Google) : voir chapitre 4.\n- Human Interface Guidelines (Apple) : les règles de conception pour iOS et macOS.\n- Carbon (IBM), Fluent (Microsoft), Polaris (Shopify) : des systèmes complets et documentés.\nCommencer petit : l’inventaire d’interface Pour créer un design system à partir d’un produit existant, on commence par un inventaire : on fait des captures de tous les boutons, champs, titres, couleurs utilisés… On découvre souvent des dizaines de variantes inutiles (par exemple 14 nuances de gris). On les réduit ensuite à un ensemble cohérent.\n### Exemple\nUne start-up utilise quatre styles de boutons différents selon les pages, créés par des personnes différentes. Après inventaire, l’équipe définit trois variantes seulement : principal (fond plein), secondaire (contour) et tertiaire (texte seul), chacune avec ses états (normal, survol, focus, désactivé, chargement). Le temps de conception des nouveaux écrans diminue nettement et les utilisateurs identifient mieux l’action principale.\n### À retenir\n- Un design system = principes + tokens + composants + règles d’usage + code.\n- Il apporte cohérence, rapidité, accessibilité et facilité de maintenance.\n- On le construit progressivement, à partir d’un inventaire de l’existant."
+      },
+      {
+        "title": "Chapitre 3 — La méthode Atomic Design",
+        "content": "### Objectifs du chapitre\n- Connaître les cinq niveaux de l’Atomic Design\n- Décomposer une interface en éléments réutilisables\n- Mesurer les avantages et limites de la méthode\n### Le principe\nProposée par Brad Frost en 2013, la méthode Atomic Design s’inspire de la chimie : de petits éléments se combinent pour former des ensembles de plus en plus complexes. Elle offre une façon structurée de construire un design system.\n| Niveau | Description | Exemple |\n| Atomes | Les plus petits éléments, indivisibles | Un libellé, un champ de saisie, un bouton, une icône, une couleur |\n| Molécules | Groupes simples d’atomes ayant une fonction | Un champ de recherche : libellé + champ + bouton |\n| Organismes | Sections complètes et autonomes de l’interface | Un en-tête : logo + menu + champ de recherche |\n| Templates | La structure d’une page, avec des contenus fictifs | Le gabarit d’une page article : en-tête, image, texte, pied de page |\n| Pages | Les templates remplis avec du contenu réel | L’article « 10 conseils pour bien dormir » avec ses vraies images |\n### Avantages\n- Une logique claire pour organiser une bibliothèque de composants.\n- Une réutilisation maximale : chaque élément n’est conçu qu’une fois.\n- Un aller-retour facile entre le détail (atome) et l’ensemble (page).\n- Une correspondance naturelle avec le développement par composants (React, Vue, etc.).\n### Limites\n- La frontière entre molécule et organisme est parfois floue : l’important est que l’équipe s’accorde sur une convention.\n- Le vocabulaire « chimique » peut dérouter les non-designers ; certaines équipes préfèrent parler de « composants de base », « composants composés » et « sections ».\n### Exemple\nUne carte produit de boutique en ligne se décompose ainsi : atomes = image, titre, prix, étoile, bouton ; molécules = note (cinq étoiles + nombre d’avis), bloc prix (prix + prix barré) ; organisme = la carte complète. Plusieurs cartes forment une grille de produits dans le template de page catégorie.\n### À retenir\n- Atomes → molécules → organismes → templates → pages.\n- La méthode favorise la réutilisation et la cohérence.\n- Le vocabulaire importe moins que la convention partagée par l’équipe."
+      },
+      {
+        "title": "Chapitre 4 — Material Design comme référence",
+        "content": "### Objectifs du chapitre\n- Connaître les grands principes de Material Design\n- Savoir s’en servir comme référence sans le copier\n- Comparer avec les conventions d’Apple\n### Qu’est-ce que Material Design ?\nMaterial Design est le système de design créé par Google en 2014 et utilisé dans Android et les services Google. Sa troisième version (Material 3, aussi appelée « Material You ») met l’accent sur la personnalisation, notamment la couleur dynamique générée à partir du fond d’écran de l’utilisateur. Sa documentation, publique et très complète, en fait une excellente ressource d’apprentissage.\n### Principes clés\n- Surfaces et élévation : l’interface est pensée comme des surfaces superposées ; la hauteur d’un élément (ombre ou teinte) indique son importance et sa relation aux autres.\n- Grille d’espacement : les dimensions sont des multiples de 4 ou 8 dp, ce qui crée un rythme régulier.\n- Système de couleurs par rôles : couleurs primaire, secondaire, tertiaire, surfaces, erreur, chacune avec sa couleur de contenu (« on-primary », etc.) garantissant un contraste suffisant.\n- Échelle typographique : des styles nommés (display, headline, title, body, label) en plusieurs tailles.\n- Mouvement significatif : les animations expliquent les transitions (d’où vient un élément, où il va).\n- Composants documentés : boutons, barres de navigation, cartes, boîtes de dialogue… avec règles d’usage et d’accessibilité.\n### S’en inspirer intelligemment\nMaterial Design est une référence, pas un modèle à copier. Il permet de comprendre comment un système complet est pensé, de trouver des réponses aux questions de détail (quelle taille minimale pour un bouton ? comment afficher une erreur ?) et de respecter les habitudes des utilisateurs Android. Mais un produit qui l’applique sans personnalisation ressemble à tous les autres.\n### Android et iOS\n| Aspect | Material Design (Android) | Human Interface Guidelines (iOS) |\n| Unité de mesure | dp (density-independent pixel) | pt (point) |\n| Zone tactile minimale | 48 × 48 dp | 44 × 44 pt |\n| Police système | Roboto (et polices du fabricant) | San Francisco |\n| Navigation principale | Barre de navigation en bas ou tiroir latéral | Barre d’onglets en bas |\n| Retour en arrière | Geste ou bouton système | Bouton en haut à gauche et balayage depuis le bord |\n### À retenir\n- Material Design est un système public et complet, idéal pour apprendre.\n- Il repose sur l’élévation, une grille de 4/8 dp, des rôles de couleur et une échelle typographique.\n- On s’en inspire en respectant les conventions de chaque plateforme, sans le copier."
+      },
+      {
+        "title": "Chapitre 5 — Design mobile et web responsive",
+        "content": "### Objectifs du chapitre\n- Comprendre les unités et densités d’écran\n- Concevoir avec des points de rupture\n- Adapter composants et navigation aux tailles d’écran\n### Pixels et densités\nLes écrans modernes affichent plusieurs pixels physiques pour un pixel « logique ». C’est pourquoi on conçoit en unités indépendantes de la densité (pt sur iOS, dp sur Android, px CSS sur le web) et on exporte les images en plusieurs résolutions (@1x, @2x, @3x) ou, mieux, en format vectoriel (SVG) quand c’est possible.\n### Responsive et adaptatif\n| Approche | Principe | Usage |\n| Responsive | La mise en page s’ajuste en continu grâce à des grilles fluides et des points de rupture | La grande majorité des sites web |\n| Adaptatif | Plusieurs mises en page fixes, une par catégorie d’écran | Interfaces très spécifiques, applications natives par appareil |\n### Points de rupture (breakpoints)\nUn point de rupture est une largeur d’écran à partir de laquelle la mise en page change. Plutôt que de cibler des appareils précis, on place les points de rupture là où le contenu « casse ». À titre indicatif :\n| Catégorie | Largeur indicative | Grille typique |\n| Mobile | moins de 600 px | 4 colonnes |\n| Tablette | 600 à 1 024 px | 8 colonnes |\n| Ordinateur | plus de 1 024 px | 12 colonnes |\n### Ce qui change d’un écran à l’autre\n- La navigation : barre d’onglets en bas sur mobile, menu horizontal ou barre latérale sur grand écran.\n- Les colonnes : une colonne sur mobile, plusieurs sur ordinateur.\n- Les tableaux : transformés en cartes ou rendus défilables horizontalement sur mobile.\n- Les interactions : pas de survol sur écran tactile ; zones tactiles plus grandes.\n- Les images : recadrées ou remplacées pour rester lisibles en petit.\n- La typographie : tailles de titres réduites sur mobile, texte courant toujours lisible (16 px minimum sur le web).\nConcevoir en mobile first Commencer par le petit écran oblige à hiérarchiser. On enrichit ensuite la mise en page pour les grands écrans. En pratique, on livre au minimum les maquettes mobile et ordinateur, et parfois tablette, avec des indications sur le comportement entre les deux.\n### Exemple\nUne page de tableau de bord affiche, sur ordinateur, quatre indicateurs côte à côte, un graphique et un tableau de 8 colonnes. Sur mobile : les indicateurs passent en grille de 2 × 2, le graphique occupe toute la largeur, et le tableau devient une liste de cartes ne montrant que les 3 informations essentielles, les autres étant accessibles en touchant la carte.\n### À retenir\n- On conçoit en unités logiques (pt, dp, px CSS) et on exporte pour toutes les densités.\n- Les points de rupture se placent là où le contenu l’exige.\n- Navigation, colonnes, tableaux et interactions s’adaptent à chaque taille d’écran."
+      },
+      {
+        "title": "Chapitre 6 — Définir la direction visuelle d’un projet",
+        "content": "### Objectifs du chapitre\n- Traduire une identité de marque en intentions visuelles\n- Réaliser un moodboard et une style tile\n- Présenter et faire valider une direction visuelle\n### Partir du brief\nLa direction visuelle découle de la stratégie : à qui s’adresse le produit, quelles valeurs veut-il transmettre, quels concurrents existent ? Avant de dessiner, on rassemble : le brief, la charte graphique existante (logo, couleurs, polices), les personas et les résultats de la recherche.\n### Les mots-clés d’ambiance\nUn exercice simple consiste à choisir trois à cinq adjectifs qui décrivent la personnalité souhaitée (ex. : « rassurant, chaleureux, simple ») et, tout aussi utile, ceux qu’on veut éviter (« froid, technique, luxueux »).\nCes mots servent ensuite de critère pour juger chaque proposition.\n### Le moodboard\nLe moodboard (planche d’ambiance) est un assemblage d’images, de couleurs, de textures, de typographies et d’exemples d’interfaces qui traduisent l’ambiance recherchée. Il permet d’aligner l’équipe et le client avant tout travail détaillé. Il peut s’inspirer d’autres domaines que le numérique : architecture, mode, édition, nature…\n### La style tile\nIntroduite par la designer Samantha Warren, la style tile est une étape intermédiaire entre le moodboard et la maquette : une planche qui présente concrètement les choix visuels appliqués à des éléments d’interface (palette, titres, texte courant, boutons, icônes, exemple de carte), sans concevoir de page complète. On en présente souvent deux ou trois variantes pour faciliter la discussion.\n### Présenter sa proposition\n- Rappeler les objectifs et les mots-clés avant de montrer les visuels.\n- Justifier chaque choix par rapport aux utilisateurs et à la marque, pas par goût personnel.\n- Orienter les retours : « Cette proposition vous semble-t-elle rassurante ? » plutôt que « Vous aimez ?\n».\n- Présenter peu d’options (2 ou 3), clairement différenciées.\n### Exemple\nPour une application de prise de rendez-vous médicaux destinée aux seniors, l’équipe retient les mots- clés « rassurant, lisible, humain ». Le moodboard réunit des photos de lumière naturelle, des tons bleu- vert apaisants, une typographie sans empattement généreuse. La style tile montre un texte courant en 18 px, des boutons larges à fort contraste et des illustrations de personnes réelles plutôt que des icônes abstraites.\n### À retenir\n- La direction visuelle découle de la stratégie et des utilisateurs.\n- Mots-clés → moodboard → style tile → maquettes.\n- On justifie ses choix par des objectifs, pas par des goûts."
+      }
+    ],
+    "exercises": "## Chapitre 1 — Le monde de l’UX et de l’UI\n1. Créez un compte sur Figma ou Penpot et suivez un tutoriel d’introduction (30 minutes).\n2. Reproduisez à l’identique l’écran de connexion d’une application que vous utilisez : vous apprendrez ainsi les outils de base (formes, texte, alignement, couleurs).\n\n## Chapitre 2 — Les bénéfices des design systems\nRéalisez l’inventaire d’interface d’un site de votre choix (5 pages minimum) : capturez tous les boutons, titres, couleurs et champs de formulaire. Classez-les dans un tableau, repérez les incohérences et proposez une version réduite et cohérente.\n\n## Chapitre 3 — La méthode Atomic Design\nChoisissez l’écran d’accueil d’une application connue. Décomposez-le sur une planche en identifiant au moins 6 atomes, 3 molécules et 2 organismes. Recréez ensuite ces éléments sous forme de composants dans Figma ou Penpot.\n\n## Chapitre 4 — Material Design comme référence\nConcevez un même écran (paramètres d’un compte) en deux versions : l’une suivant Material Design, l’autre suivant les conventions iOS. Listez ensuite les différences que vous avez dû prendre en compte.\n\n## Chapitre 5 — Design mobile et web responsive\nConcevez une page « fiche événement » (titre, date, lieu, description, carte, bouton d’inscription) en trois versions : mobile (360 px), tablette (768 px) et ordinateur (1 440 px), en utilisant une grille de 4, 8 et 12 colonnes.\n\n## Chapitre 6 — Définir la direction visuelle d’un projet\nPour une association de quartier qui lance son site, définissez 4 mots-clés, réalisez un moodboard (15 à 20 éléments) puis deux style tiles différentes. Présentez-les à l’oral en 5 minutes à un camarade jouant le rôle du client.",
+    "quiz": [
+      {
+        "question": "Quel est le rôle principal de l’UI designer ?",
+        "options": [
+          "Mener les entretiens utilisateurs",
+          "Donner une forme visuelle claire, cohérente et accessible à l’interface",
+          "Programmer le back-end",
+          "Définir le prix du produit"
+        ],
+        "answer": 1,
+        "explanation": "L’UI designer conçoit la partie visible et manipulable du produit."
+      },
+      {
+        "question": "Que sont les design tokens ?",
+        "options": [
+          "Des jetons de paiement",
+          "Des valeurs de base nommées (couleurs, tailles, espacements) partagées par le design et le code",
+          "Des icônes animées",
+          "Des maquettes papier"
+        ],
+        "answer": 1,
+        "explanation": "Modifier un token met à jour tout le produit."
+      },
+      {
+        "question": "Dans l’Atomic Design, un champ de recherche composé d’un libellé, d’un champ et d’un bouton est :",
+        "options": [
+          "un atome",
+          "une molécule",
+          "un organisme",
+          "un template"
+        ],
+        "answer": 1,
+        "explanation": "C’est un groupe simple d’atomes ayant une fonction."
+      },
+      {
+        "question": "Quel est l’ordre correct de l’Atomic Design ?",
+        "options": [
+          "Pages, templates, organismes, molécules, atomes",
+          "Atomes, molécules, organismes, templates, pages",
+          "Atomes, organismes, molécules, pages, templates",
+          "Molécules, atomes, templates, organismes, pages"
+        ],
+        "answer": 1,
+        "explanation": "Du plus petit au plus complet."
+      },
+      {
+        "question": "Comment utiliser Material Design de façon pertinente ?",
+        "options": [
+          "Le copier tel quel pour tous les projets",
+          "L’ignorer complètement",
+          "S’en servir comme référence et l’adapter à son produit",
+          "L’utiliser uniquement pour les applications iOS"
+        ],
+        "answer": 2,
+        "explanation": "C’est une ressource d’apprentissage et une référence, pas un modèle à copier."
+      },
+      {
+        "question": "Pourquoi concevoir en dp ou en pt plutôt qu’en pixels physiques ?",
+        "options": [
+          "Pour que l’interface ait la même taille perçue quelle que soit la densité de l’écran",
+          "Parce que c’est plus joli",
+          "Pour réduire le poids des images",
+          "Ce n’est pas utile"
+        ],
+        "answer": 0,
+        "explanation": "Les unités logiques sont indépendantes de la densité de pixels."
+      },
+      {
+        "question": "Où faut-il placer les points de rupture ?",
+        "options": [
+          "Exactement à la largeur de l’iPhone le plus récent",
+          "Là où la mise en page du contenu commence à se dégrader",
+          "Tous les 100 pixels",
+          "Uniquement à 1 024 pixels"
+        ],
+        "answer": 1,
+        "explanation": "On part du contenu, pas d’appareils précis."
+      },
+      {
+        "question": "Qu’est-ce qu’une style tile ?",
+        "options": [
+          "Une maquette complète de la page d’accueil",
+          "Un carrelage décoratif",
+          "Une planche présentant les choix visuels appliqués à des éléments d’interface",
+          "Un logo"
+        ],
+        "answer": 2,
+        "explanation": "Elle se situe entre le moodboard et la maquette."
+      }
+    ],
+    "file": "UI.pdf",
+    "intro": "### Introduction\n### À qui s’adresse ce support ?\nCe support fait suite à une initiation à l’UX design. Il s’adresse aux étudiants qui savent déjà ce qu’est une démarche centrée utilisateur et qui veulent apprendre à donner une forme visuelle claire, cohérente et accessible à une interface. Aucune compétence de graphiste n’est exigée au départ.\n### Objectifs pédagogiques\nÀ l’issue de ce cours, l’étudiant sera capable de :\n- situer le rôle de l’UI designer dans une équipe produit ;\n- expliquer l’intérêt d’un design system et l’organiser selon la méthode Atomic Design ;\n- s’appuyer sur des systèmes de référence comme Material Design ;\n- concevoir des interfaces adaptées au mobile et au responsive ;\n- définir une direction visuelle et la présenter (moodboard, style tile) ;\n- organiser une mise en page avec une grille et une hiérarchie visuelle ;\n- choisir et appliquer une palette de couleurs et une typographie accessibles ;\n- soigner les détails (icônes, états, micro-interactions) et préparer la livraison aux développeurs.\n### Organisation du cours\n| Partie 1               Les fondations de l’UI 2               Donner vie aux produits par le | Thème design visuel | Chapitres UX et UI · Design systems · Atomic Design · Material Design · Mobile et responsive · Direction visuelle Mise en page · Patterns · Couleur · Typographie · Détails · Finalisation |\nChaque chapitre contient des objectifs, des explications, un exemple, un encadré « À retenir » et un exercice pratique. Chaque partie se termine par un quiz. Un projet de synthèse, une check-list de finalisation, un glossaire et les corrigés figurent en annexe.\nNote pour l’enseignant Durée indicative : 20 à 26 heures de cours et travaux dirigés, plus le projet de synthèse.\nLes exercices sont prévus pour être réalisés avec un outil gratuit (Figma en version gratuite ou Penpot, libre et open source)."
+  },
+  {
+    "title": "UI · Donner vie aux produits par le design visuel",
+    "chapters": [
+      {
+        "title": "Chapitre 7 — Mise en page et organisation de l’information",
+        "content": "### Objectifs du chapitre\n- Construire une mise en page sur une grille\n- Créer une hiérarchie visuelle claire\n- Appliquer les principes de la Gestalt\n### La grille\nLa grille est la structure invisible qui aligne les éléments. Elle se compose de colonnes, de gouttières (espaces entre les colonnes) et de marges (espaces sur les bords). Elle apporte ordre, cohérence d’un écran à l’autre et facilite le passage au code.\nOn l’associe souvent à un système d’espacement de 8 points : toutes les marges et tailles sont des multiples de 8 (8, 16, 24, 32, 48…), avec 4 pour les petits ajustements. Cela crée un rythme visuel régulier et limite les décisions arbitraires.\n### La hiérarchie visuelle\nLa hiérarchie visuelle guide l’œil vers ce qui est le plus important. On la crée en jouant sur :\n- la taille : plus grand = plus important ;\n- la graisse et le contraste : un texte gras ou foncé attire l’attention ;\n- la couleur : une couleur vive se détache sur un fond neutre ;\n- la position : le haut et la gauche sont lus en premier (dans les langues lues de gauche à droite) ;\n- l’espace : un élément entouré d’espace ressort davantage.\nUn test simple : plisser les yeux devant l’écran. Les éléments qui restent visibles sont ceux que la hiérarchie met en avant. Correspondent-ils aux priorités ?\n### Les principes de la Gestalt\n| Principe | Idée | Application |\n| Proximité | Des éléments proches sont perçus comme liés | Rapprocher un libellé de son champ, éloigner les groupes distincts |\n| Similarité | Des éléments semblables sont perçus comme ayant la même fonction | Tous les liens ont la même couleur |\n| Région commune | Des éléments dans un même cadre forment un groupe | Les cartes regroupent image, titre et prix |\n| Continuité | L’œil suit les lignes et les alignements | Aligner les éléments sur un axe commun |\n| Figure / fond | On distingue un premier plan d’un arrière-plan | Fenêtre modale sur fond assombri |\n### Le parcours de lecture et l’espace blanc\nSur les pages riches en texte, l’œil parcourt souvent l’écran en F (lignes du haut puis début des lignes suivantes) ; sur les pages plus visuelles, en Z. On place donc les informations clés le long de ces trajectoires.\nL’espace blanc (espace vide) n’est pas de l’espace perdu : il aère, regroupe, et met en valeur.\n### Exemple\nUn formulaire où tous les champs sont séparés par le même espacement paraît confus. En rapprochant chaque libellé de son champ (8 px) et en séparant davantage les groupes « Identité », « Adresse » et « Paiement » (32 px), on rend la structure lisible sans ajouter un seul trait ni titre.\n### À retenir\n- La grille (colonnes, gouttières, marges) et l’espacement en multiples de 8 structurent l’écran.\n- La hiérarchie repose sur la taille, le contraste, la couleur, la position et l’espace.\n- Proximité et similarité sont les principes de la Gestalt les plus utiles au quotidien."
+      },
+      {
+        "title": "Chapitre 8 — Concevoir avec des patterns",
+        "content": "### Objectifs du chapitre\n- Définir un pattern d’interface\n- Connaître les patterns les plus courants\n- Savoir quand suivre une convention ou innover\n### Définition\nUn pattern (ou modèle de conception) est une solution éprouvée à un problème d’interface récurrent. Les utilisateurs les ont appris en utilisant d’autres produits : en les réutilisant, on leur évite un effort d’apprentissage.\n### Patterns courants\n| Besoin | Patterns possibles |\n| Naviguer entre sections | Barre d’onglets, menu latéral, fil d’Ariane, menu déroulant |\n| Parcourir des contenus | Liste, grille de cartes, carrousel, pagination, chargement progressif |\n| Saisir des informations | Formulaire en une page, formulaire en étapes avec indicateur de progression, saisie avec suggestions |\n| Trouver un élément | Champ de recherche avec suggestions, filtres, tri |\n| Découvrir un produit | Écrans d’accueil (onboarding), info-bulles contextuelles, états vides explicatifs |\n| Informer | Notification éphémère (toast), bannière, badge, boîte de dialogue |\n### Choisir le bon pattern\nChaque pattern a ses forces et ses faiblesses. Par exemple, le défilement infini convient à la découverte (fils d’actualité) mais rend difficile le retour à un élément précis et l’accès au pied de page ; la pagination convient mieux lorsque l’utilisateur cherche ou compare. Le carrousel est souvent peu consulté au-delà de la première image : à réserver aux contenus secondaires.\n### Convention ou innovation ?\nLa règle générale : suivre les conventions pour les fonctions de base (navigation, panier, connexion, recherche) et réserver l’originalité à ce qui fait la valeur propre du produit. Innover sur un pattern établi doit être justifié par un vrai gain, puis vérifié par des tests.\n### Trouver de l’inspiration\nIl existe de nombreuses galeries en ligne qui recensent des écrans d’applications réelles classés par type de pattern (connexion, paiement, recherche…). Comparer plusieurs implémentations d’un même pattern est un excellent moyen de comprendre ce qui fonctionne.\n### Exemple\nUne application de réservation invente un geste « secouer le téléphone » pour annuler une réservation. Les tests montrent qu’aucun utilisateur ne le découvre. L’équipe revient au pattern classique : un bouton « Annuler la réservation » sur la page de détail, suivi d’une confirmation.\n### À retenir\n- Un pattern est une solution connue à un problème récurrent.\n- Chaque pattern a des usages appropriés : choisir selon le besoin de l’utilisateur.\n- Conventions pour les fonctions de base, originalité là où elle apporte de la valeur."
+      },
+      {
+        "title": "Chapitre 9 — Concevoir avec la couleur",
+        "content": "### Objectifs du chapitre\n- Maîtriser le vocabulaire de la couleur\n- Construire une palette d’interface\n- Garantir un contraste accessible\n### Les bases\n- Teinte : la couleur elle-même (rouge, bleu, vert…).\n- Saturation : l’intensité, du gris à la couleur pure.\n- Luminosité : du foncé au clair.\nSur écran, les couleurs sont définies en RVB (rouge, vert, bleu), le plus souvent notées en hexadécimal (#1A5FD6). Le modèle TSL (teinte, saturation, luminosité) est plus intuitif pour créer des variantes d’une même couleur.\n### Les harmonies\n| Harmonie | Principe | Effet |\n| Monochrome | Variantes d’une seule teinte | Sobre, élégant, facile à maîtriser |\n| Analogue | Teintes voisines sur le cercle chromatique | Harmonieux, doux |\n| Complémentaire | Teintes opposées sur le cercle | Contrasté, dynamique ; utile pour faire ressortir une action |\n| Triadique | Trois teintes réparties à égale distance | Vivant, à doser avec précaution |\n### Construire une palette d’interface\nUne palette d’interface n’est pas une simple collection de jolies couleurs : chaque couleur a un rôle.\n- Couleur primaire : identité de la marque, actions principales.\n- Couleur secondaire / d’accent : éléments à mettre en valeur ponctuellement.\n- Neutres : une gamme de gris (8 à 10 nuances) pour textes, fonds, bordures. Ce sont les couleurs les plus utilisées.\n- Couleurs sémantiques : succès (vert), avertissement (orange), erreur (rouge), information (bleu).\nPour chaque couleur, on prévoit une gamme de nuances (du très clair au très foncé) afin de couvrir les fonds, survols et états. Pour l’équilibre global, la règle 60-30-10 est un bon point de départ : 60 % de couleur dominante (souvent neutre), 30 % de couleur secondaire, 10 % d’accent.\n### Accessibilité et contraste\n- Les règles WCAG (niveau AA) exigent un rapport de contraste d’au moins 4,5:1 pour le texte courant et 3:1 pour les grands textes et les éléments graphiques importants (icônes, bordures de champs).\n- Environ 8 % des hommes et 0,5 % des femmes ont une forme de daltonisme : ne jamais transmettre une information par la couleur seule. Une erreur doit aussi être signalée par une icône et un texte.\n- Utiliser un vérificateur de contraste (de nombreux outils gratuits existent, y compris en extension Figma).\nSignification et culture Les couleurs portent des associations qui varient selon les cultures et les contextes : le rouge évoque le danger ou l’erreur dans une interface, mais aussi la chance dans certaines cultures asiatiques ; le blanc est associé au deuil dans plusieurs pays. Pour un produit international, ces associations doivent être vérifiées.\n### Le mode sombre\nUn mode sombre ne s’obtient pas en inversant les couleurs : on évite le noir pur (préférer un gris très foncé), on réduit la saturation des couleurs vives et on vérifie à nouveau tous les contrastes.\n### Exemple\nUne palette pour une application de finances personnelles : primaire bleu profond (confiance), accent turquoise pour les objectifs d’épargne, gamme de 9 gris neutres, vert pour les revenus et rouge pour les dépenses. Comme le rouge et le vert sont difficiles à distinguer pour certains daltoniens, les montants sont aussi précédés de « + » ou « − » et accompagnés d’une flèche.\n### À retenir\n- Une palette d’interface attribue un rôle à chaque couleur : primaire, accent, neutres, sémantiques.\n- Contraste minimal 4,5:1 pour le texte courant.\n- Jamais d’information transmise uniquement par la couleur."
+      },
+      {
+        "title": "Chapitre 10 — Concevoir avec la typographie",
+        "content": "### Objectifs du chapitre\n- Connaître le vocabulaire typographique\n- Choisir et associer des polices\n- Construire une échelle typographique lisible\n### Vocabulaire de base\n- Police / famille : l’ensemble des caractères d’un même dessin (ex. : Inter), déclinée en graisses (light, regular, bold…) et styles (italique).\n- Empattements : petites terminaisons au bout des traits. On distingue les polices avec empattements (serif), sans empattements (sans serif), à chasse fixe (monospace, pour le code) et d’affichage (décoratives, pour les titres).\n- Hauteur d’x : hauteur des lettres minuscules ; une grande hauteur d’x améliore la lisibilité à petite taille.\n- Interlignage : espace entre les lignes.\n- Approche / interlettrage : espace entre les lettres.\n### Choisir ses polices\n- Limiter à une ou deux familles : une pour les titres, une pour le texte (ou une seule famille avec plusieurs graisses).\n- Privilégier la lisibilité pour le texte courant : une sans serif à grande hauteur d’x est un choix sûr à l’écran.\n- Vérifier la richesse de la famille : graisses disponibles, accents, chiffres, caractères d’autres langues si besoin.\n- Vérifier la licence : de nombreuses polices de qualité sont gratuites et libres (catalogue Google Fonts, par exemple).\n- Considérer les polices système (San Francisco, Roboto, Segoe UI) : rapides à charger et familières.\n- Associer par contraste ou par parenté : une serif pour les titres et une sans serif pour le texte, ou deux polices du même créateur.\n### L’échelle typographique\nPlutôt que de choisir les tailles au hasard, on définit une échelle : à partir d’une taille de base (16 px pour le texte courant sur le web), chaque niveau est multiplié par un ratio constant (par exemple 1,25). On obtient ainsi : 16 – 20 – 25 – 31 – 39 – 49 px. Chaque niveau reçoit un nom et un usage (texte, sous-titre, titre de section, titre de page…).\nRègles de lisibilité\n| Paramètre | Recommandation |\n| Taille du texte courant | 16 px minimum sur le web ; 17 pt sur iOS ; ne jamais descendre sous 12 px pour des mentions secondaires |\n| Interlignage | Environ 1,4 à 1,6 fois la taille du texte courant ; plus serré pour les titres |\n| Longueur de ligne | Entre 45 et 75 caractères environ |\n| Alignement | Aligné à gauche pour le texte courant ; éviter le justifié à l’écran (espaces irréguliers) |\n| Majuscules | Éviter les paragraphes entiers en capitales, plus difficiles à lire |\n| Contraste | Au moins 4,5:1 avec le fond |\n### Exemple\nUn blog utilise une police fantaisie en 13 px gris clair sur fond blanc, sur des lignes de 120 caractères.\nLe taux de lecture complète des articles est faible. Après refonte — police sans serif en 18 px, gris très foncé, lignes de 65 caractères, interlignage de 1,6 — les lecteurs restent nettement plus longtemps sur les articles.\n### À retenir\n- Une ou deux familles de polices suffisent.\n- Une échelle typographique fondée sur un ratio crée une hiérarchie cohérente.\n- Taille, interlignage, longueur de ligne et contraste conditionnent la lisibilité."
+      },
+      {
+        "title": "Chapitre 11 — Concevoir avec les détails",
+        "content": "### Objectifs du chapitre\n- Soigner icônes, images et éléments graphiques\n- Concevoir tous les états d’un composant\n- Utiliser micro-interactions, animations et microcopie\n### Les icônes\n- Utiliser une seule famille d’icônes (même épaisseur de trait, même style plein ou contour, même grille).\n- Préférer des icônes universellement comprises (loupe, maison, corbeille) ; pour les autres, ajouter un libellé.\n- Respecter une taille cohérente (souvent 24 px) et une zone tactile suffisante autour.\n### Images et illustrations\nLes images doivent servir le propos : des photos authentiques plutôt que des images de banque génériques, des illustrations cohérentes avec la direction visuelle. Chaque image informative a besoin d’un texte alternatif pour les lecteurs d’écran. Pensez aussi au poids des fichiers.\n### Les états des composants\nUne maquette ne montre souvent que l’état « normal ». Or chaque composant interactif doit être conçu dans tous ses états :\n| État | Signification |\n| Normal | Aspect par défaut |\n| Survol | Le pointeur est au-dessus (uniquement à la souris) |\n| Focus | L’élément est sélectionné au clavier : indispensable pour l’accessibilité, il doit être bien visible |\n| Actif / pressé | Pendant le clic ou l’appui |\n| Désactivé | Action indisponible : prévoir une explication si possible |\n| Chargement | Action en cours |\n| Erreur / succès | Résultat de l’action ou de la validation |\nIl en va de même pour les écrans : prévoir l’état vide (aucun contenu encore), l’état de chargement, l’état d’erreur et les cas extrêmes (texte très long, nom à rallonge, 0 ou 10 000 éléments).\n### Micro-interactions et animations\nUne micro-interaction est une petite réponse de l’interface à une action précise : un cœur qui se remplit quand on aime une publication, un interrupteur qui glisse. Elle comporte un déclencheur, une règle, un retour visuel et éventuellement une répétition. Bien conçue, elle confirme l’action et rend l’interface vivante.\n- Les animations d’interface doivent être courtes (environ 100 à 300 ms pour la plupart des transitions).\n- Elles doivent avoir un but : expliquer d’où vient un élément, attirer l’attention, confirmer une action.\n- Respecter le réglage « réduire les animations » des systèmes, important pour les personnes sujettes aux vertiges.\nLa microcopie Les petits textes de l’interface (libellés de boutons, messages d’erreur, aides) font partie du design. Ils doivent être courts, précis et orientés vers l’action : « Créer mon compte » plutôt que « Soumettre » ; « Ce mot de passe est trop court (8 caractères minimum) » plutôt que « Saisie invalide ».\n### Exemple\nBouton « Payer » : état normal (fond bleu), survol (bleu plus foncé), focus (contour épais visible), pressé (légère réduction), chargement (indicateur rotatif et texte « Paiement en cours… », bouton non cliquable pour éviter un double paiement), succès (coche verte et « Paiement confirmé »).\n### À retenir\n- Une seule famille d’icônes, avec libellés si le sens n’est pas évident.\n- Concevoir tous les états des composants et des écrans (vide, chargement, erreur).\n- Animations courtes et utiles ; microcopie claire et orientée action."
+      },
+      {
+        "title": "Chapitre 12 — Finaliser ses maquettes",
+        "content": "### Objectifs du chapitre\n- Vérifier la qualité de ses maquettes\n- Organiser ses fichiers\n- Préparer la livraison aux développeurs et présenter son travail\n### Relire ses maquettes\nAvant de livrer, on effectue une relecture méthodique (voir la check-list en annexe B) : cohérence des espacements, respect de la grille, usage des styles et composants, contrastes, états, cas extrêmes, fautes d’orthographe. Une relecture par un pair permet de repérer ce que l’on ne voit plus.\n### Organiser ses fichiers\n- Nommer clairement pages, cadres et calques (« Inscription / Étape 2 / Erreur » plutôt que « Frame 238 »).\n- Utiliser des composants et des styles partagés plutôt que des éléments détachés.\n- Structurer le fichier : couverture, pages par parcours, page des composants, archives séparées.\n- Gérer les versions : indiquer clairement quelle version est validée.\n### Préparer la livraison (handoff)\nLa livraison aux développeurs n’est pas un simple envoi de fichier : c’est un échange.\n- Annoter les comportements que la maquette ne montre pas : animations, règles responsive, comportement des textes longs, cas d’erreur.\n- Fournir les spécifications : la plupart des outils permettent aux développeurs d’inspecter tailles, couleurs, espacements et de récupérer le code CSS correspondant.\n- Exporter les ressources graphiques au bon format : SVG pour les icônes et illustrations vectorielles, PNG/WebP/JPEG en plusieurs résolutions pour les images.\n- Présenter les écrans lors d’une réunion et rester disponible pendant le développement.\n- Faire une recette visuelle : vérifier le rendu développé et lister les écarts.\n### Présenter son travail\nPour un client comme pour un portfolio, on présente un cas d’étude : le problème de départ, la démarche, les choix et leurs justifications, le résultat, et si possible les effets mesurés. Les maquettes sont montrées en situation (dans un appareil, en contexte) et l’on explique ce qu’on ferait différemment avec le recul.\n### Exemple\nUne designer livre 40 écrans sans annotation. Les développeurs interprètent les espacements à l’œil et ignorent les états d’erreur : la recette révèle plus de 60 écarts. Sur le projet suivant, elle utilise des composants, annote les comportements et organise une réunion de présentation : la recette n’en révèle plus qu’une dizaine.\n### À retenir\n- Relire méthodiquement avant de livrer.\n- Un fichier bien nommé et structuré fait gagner du temps à toute l’équipe.\n- La livraison est un dialogue : annotations, spécifications, ressources, réunion, recette."
+      }
+    ],
+    "exercises": "## Chapitre 7 — Mise en page et organisation de l’information\nPrenez une page web surchargée et redessinez-la sur une grille de 12 colonnes avec un espacement en multiples de 8. Faites le « test des yeux plissés » avant et après, et présentez les différences.\n\n## Chapitre 8 — Concevoir avec des patterns\nChoisissez un pattern (ex. : création de compte). Comparez sa mise en œuvre dans 5 applications différentes : nombre d’étapes, champs demandés, aides proposées. Concevez ensuite votre propre version en combinant les meilleures pratiques observées.\n\n## Chapitre 9 — Concevoir avec la couleur\nCréez la palette complète d’une application de votre choix : primaire, accent, 9 neutres, 4 couleurs sémantiques, chacune avec 5 nuances. Vérifiez le contraste de chaque combinaison texte/fond utilisée et créez la version mode sombre.\n\n## Chapitre 10 — Concevoir avec la typographie\n1. Choisissez deux associations de polices pour un site culturel et justifiez-les.\n2. Construisez une échelle typographique de 6 niveaux avec un ratio de votre choix.\n3. Mettez en page un article de 400 mots en respectant les règles de lisibilité, en version mobile et ordinateur.\n\n## Chapitre 11 — Concevoir avec les détails\nConcevez un champ « adresse e-mail » et un bouton « S’inscrire » dans tous leurs états (normal, focus, erreur, désactivé, chargement, succès). Rédigez la microcopie de chaque message et réalisez une micro-interaction de validation dans un prototype.\n\n## Chapitre 12 — Finaliser ses maquettes\nReprenez les maquettes réalisées pendant le cours. Appliquez la check-list de l’annexe B, réorganisez et renommez le fichier, annotez les comportements, exportez les icônes en SVG puis présentez le tout sous forme de cas d’étude de 5 diapositives.",
+    "quiz": [
+      {
+        "question": "Dans un système d’espacement de 8 points, lequel de ces espacements est cohérent ?",
+        "options": [
+          "13 px",
+          "24 px",
+          "19 px",
+          "27 px"
+        ],
+        "answer": 1,
+        "explanation": "24 est un multiple de 8."
+      },
+      {
+        "question": "Le principe de proximité de la Gestalt indique que :",
+        "options": [
+          "les éléments proches sont perçus comme liés",
+          "les éléments de même couleur sont identiques",
+          "l’œil suit les courbes",
+          "le fond est toujours sombre"
+        ],
+        "answer": 0,
+        "explanation": "D’où l’importance de rapprocher un libellé de son champ."
+      },
+      {
+        "question": "Pour les fonctions de base comme la connexion ou le panier, il est préférable de :",
+        "options": [
+          "innover systématiquement",
+          "suivre les conventions connues des utilisateurs",
+          "cacher ces fonctions",
+          "utiliser des gestes inédits"
+        ],
+        "answer": 1,
+        "explanation": "Les conventions évitent un effort d’apprentissage."
+      },
+      {
+        "question": "Quel rapport de contraste minimal est exigé par les WCAG (niveau AA) pour le texte courant ?",
+        "options": [
+          "2:1",
+          "3:1",
+          "4,5:1",
+          "10:1"
+        ],
+        "answer": 2,
+        "explanation": "3:1 suffit pour les grands textes et les éléments graphiques."
+      },
+      {
+        "question": "Pourquoi ne faut-il pas signaler une erreur uniquement par la couleur rouge ?",
+        "options": [
+          "Parce que le rouge est démodé",
+          "Parce que certaines personnes ne distinguent pas les couleurs",
+          "Parce que le rouge charge lentement",
+          "Ce n’est pas un problème"
+        ],
+        "answer": 1,
+        "explanation": "Il faut ajouter une icône et un texte explicatif."
+      },
+      {
+        "question": "Quelle longueur de ligne est recommandée pour le texte courant ?",
+        "options": [
+          "10 à 20 caractères",
+          "45 à 75 caractères",
+          "120 à 150 caractères",
+          "Aucune recommandation"
+        ],
+        "answer": 1,
+        "explanation": "Au-delà, l’œil a du mal à retrouver le début de la ligne suivante."
+      },
+      {
+        "question": "Quel état d’un composant est indispensable pour la navigation au clavier ?",
+        "options": [
+          "Le survol",
+          "Le focus",
+          "Le désactivé",
+          "Le succès"
+        ],
+        "answer": 1,
+        "explanation": "Le focus indique où se trouve l’utilisateur qui navigue au clavier."
+      },
+      {
+        "question": "Quel format privilégier pour exporter des icônes ?",
+        "options": [
+          "JPEG",
+          "SVG",
+          "GIF",
+          "BMP"
+        ],
+        "answer": 1,
+        "explanation": "Le SVG est vectoriel : net à toutes les tailles et léger."
+      }
+    ],
+    "project": "Sujet : concevoir l’interface complète d’une application mobile et de sa version web pour un commerce ou une association de votre ville (librairie, salle de sport, association culturelle…).\nOrganisation : en binôme,\n### Livrables attendus :\n| 1. | Mots-clés de direction visuelle, moodboard et deux style tiles. |\n| 2. | Un mini design system : tokens (couleurs, typographie, espacements), au moins 10 composants avec |\ntous leurs états, organisés selon l’Atomic Design.\n| 3. | 8 écrans mobile et 4 écrans ordinateur, sur grille, incluant au moins un état vide, un état de |\nchargement et un état d’erreur.\n| 4. | Un prototype interactif d’un parcours complet, avec au moins une micro-interaction. |\n| 5. | Un rapport d’accessibilité (contrastes, tailles, focus, textes alternatifs). |\n| 6. | Un fichier organisé et annoté prêt à être livré, et une présentation sous forme de cas d’étude (10 |\nminutes).\n| Critère d’évaluation | Points |\n| Direction visuelle cohérente et justifiée | 3 |\n| Qualité du design system (tokens, composants, états) | 4 |\n| Mise en page, grille et hiérarchie visuelle | 3 |\n| Couleur et typographie (dont accessibilité) | 4 |\n| Détails : icônes, états, micro-interactions, microcopie | 3 |\n| Organisation du fichier et préparation de la livraison | 1 |\n| Présentation du cas d’étude | 2 |\n| Total | 20 |",
+    "resources": "## Check-list de finalisation\n| Domaine | Points à vérifier |\n| Grille et espacements | Tous les éléments sont alignés sur la grille ; espacements en multiples de 4/8 ; marges identiques sur tous les écrans |\n| Typographie | Uniquement les styles de l’échelle ; texte courant ≥ 16 px ; longueurs de ligne raisonnables ; pas de faute |\n| Couleur | Uniquement les couleurs de la palette ; contrastes vérifiés ; aucune information par la couleur seule |\n| Composants | Composants issus de la bibliothèque, non détachés ; tous les états conçus |\n| Écrans | États vide, chargement, erreur ; cas extrêmes (textes longs, listes vides ou très longues) |\n| Responsive | Versions mobile et ordinateur ; comportement entre les deux documenté |\n| Accessibilité | Zones tactiles ≥ 44 pt / 48 dp ; focus visible ; textes alternatifs prévus ; ordre de lecture logique |\n| Fichier | Pages, cadres et calques nommés ; version validée identifiée ; ressources exportables |\n| Livraison | Annotations des comportements ; réunion de présentation planifiée ; recette prévue |\n\n## Glossaire\n| Terme | Définition |\n| Atomic Design | Méthode de construction d’interfaces en cinq niveaux : atomes, molécules, organismes, templates, pages. |\n| Breakpoint (point de | Largeur d’écran à partir de laquelle la mise en page change. |\nrupture)\n| Contraste | Différence de luminosité entre un texte (ou élément) et son fond, exprimée par un rapport (ex. : 4,5:1). |\n| Design system | Ensemble de principes, tokens, composants, règles et code garantissant la cohérence d’un produit. |\n| Design token | Valeur de base nommée (couleur, taille, espacement) partagée entre design et code. |\n| dp / pt | Unités indépendantes de la densité de l’écran (Android / iOS). |\n| Gestalt | Théorie de la perception qui explique comment nous regroupons les éléments visuels. |\n| Gouttière | Espace entre deux colonnes d’une grille. |\n| Handoff | Livraison des maquettes et spécifications à l’équipe de développement. |\n| Hiérarchie visuelle | Organisation des éléments selon leur importance perçue. |\n| Material Design | Système de design de Google. |\n| Micro-interaction | Petite réponse visuelle de l’interface à une action précise. |\n| Microcopie | Petits textes de l’interface : libellés, messages, aides. |\n| Moodboard | Planche d’ambiance réunissant images, couleurs et typographies. |\n| Pattern | Solution éprouvée à un problème d’interface récurrent. |\n| Responsive design | Conception d’une mise en page qui s’adapte à toutes les tailles d’écran. |\n| Style tile | Planche présentant les choix visuels appliqués à des éléments d’interface, avant la maquette. |\n| UI | Interface utilisateur : partie visible et manipulable d’un produit. |\n\n## Pour aller plus loin\n- Cours en ligne (OpenClassrooms, en anglais) : « Design the visual side of experiences (UI design) ».\n- Documentation de Material Design (m3.material.io) et Human Interface Guidelines d’Apple (developer.apple.com/design).\n- Système de design de l’État français (systeme-de-design.gouv.fr).\n- Brad Frost, *Atomic Design* (livre disponible gratuitement en ligne, en anglais).\n- Ellen Lupton, *Thinking with Type* (référence sur la typographie, en anglais).\n- Règles d’accessibilité WCAG et RGAA ; outils de vérification de contraste.\n- Tutoriels officiels de Figma et de Penpot."
+  }
+]

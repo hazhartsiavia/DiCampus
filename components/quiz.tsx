@@ -44,6 +44,7 @@ export function Quiz({ questions, completeAction, alreadyDone }: {
               );
             })}
           </div>
+          {submitted && q.explanation && <p className="mt-3 text-sm text-ink-soft">{q.explanation}</p>}
         </fieldset>
       ))}
 

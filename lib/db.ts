@@ -168,7 +168,7 @@ function migrate(db: DatabaseSync) {
   }
 }
 
-export type QuizQuestion = { question: string; options: string[]; answer: number };
+export type QuizQuestion = { question: string; options: string[]; answer: number; explanation?: string };
 
 // Chaque module donne une vidéo, une lecture et un quiz construits à partir de ses points clés.
 // Les mauvaises réponses du quiz sont des points clés d'autres cours.
@@ -268,9 +268,7 @@ function seedDatabase(db: DatabaseSync) {
 // Ajouté après coup : inséré dans les bases existantes s'il n'y est pas encore.
 function seedCommunauteNumerique(db: DatabaseSync) {
   seedPublishedCourse(db, cn.COURSE, cn.buildModules, (courseId) => {
-    const e = cn.EXAM;
-    db.prepare("INSERT INTO exams (course_id, title, duration_minutes, penalty_minutes, max_switches, questions) VALUES (?, ?, ?, ?, ?, ?)")
-      .run(courseId, e.title, e.durationMinutes, e.penaltyMinutes, e.maxSwitches, JSON.stringify(e.questions));
+    seedExam(db, courseId, cn.EXAM);
     db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('communaute-numerique', ?)").run(String(cn.CONTENT_VERSION));
   });
 }
@@ -305,6 +303,63 @@ function seedPublishedCourse(
     db.exec("ROLLBACK TO seed; RELEASE seed");
     throw err;
   }
+}
+
+function seedExam(db: DatabaseSync, courseId: number | bigint, exam: typeof cn.EXAM) {
+  db.prepare(
+    `INSERT INTO exams (course_id, title, duration_minutes, penalty_minutes, max_switches, questions)
+     VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(course_id) DO NOTHING`,
+  ).run(courseId, exam.title, exam.durationMinutes, exam.penaltyMinutes, exam.maxSwitches, JSON.stringify(exam.questions));
+}
+
+// Exécuté dans la transaction d'ouverture, avec les autres migrations du catalogue.
+function seedDesignUiUx(db: DatabaseSync) {
+  const versionKey = "principes-design-ui-ux-master";
+  if (db.prepare("SELECT 1 FROM meta WHERE key = ?").get(versionKey)) return;
+  const course = db.prepare("SELECT id FROM courses WHERE slug = ?").get(uiux.COURSE.slug) as { id: number } | undefined;
+  const finish = (courseId: number | bigint) => {
+    seedExam(db, courseId, uiux.EXAM);
+    db.prepare("INSERT INTO meta (key, value) VALUES (?, '1')").run(versionKey);
+  };
+  if (!course) {
+    seedPublishedCourse(db, uiux.COURSE, uiux.buildModules, finish);
+    return;
+  }
+
+  const c = uiux.COURSE;
+  db.prepare("UPDATE courses SET subtitle = ?, description = ?, level = ?, hours = ?, outcomes = ?, skills = ? WHERE id = ?")
+    .run(c.subtitle, c.description, c.level, c.hours, JSON.stringify(c.outcomes), JSON.stringify(c.skills), course.id);
+
+  const modules = uiux.buildModules();
+  const findSupport = db.prepare(
+    `SELECT modules.id AS module_id, items.id AS item_id
+     FROM modules JOIN items ON items.module_id = modules.id
+     WHERE modules.course_id = ? AND items.kind = 'reading' AND items.content = ?
+     ORDER BY modules.position, items.position LIMIT 1`,
+  );
+  const insertModule = db.prepare("INSERT INTO modules (course_id, position, title, summary) VALUES (?, ?, ?, ?)");
+  const insertItem = db.prepare("INSERT INTO items (module_id, position, kind, title, minutes, content) VALUES (?, ?, ?, ?, ?, ?)");
+  db.prepare("UPDATE modules SET position = position + ? WHERE course_id = ?").run(modules.length, course.id);
+  modules.forEach((module, index) => {
+    const legacy = module.support
+      ? findSupport.get(course.id, module.support) as { module_id: number; item_id: number } | undefined
+      : undefined;
+    const moduleId = legacy?.module_id ?? insertModule.run(course.id, index + 1, module.title, module.summary).lastInsertRowid;
+    if (legacy) {
+      db.prepare("UPDATE modules SET position = ?, title = ?, summary = ? WHERE id = ?")
+        .run(index + 1, module.title, module.summary, moduleId);
+      db.prepare("UPDATE items SET position = position + ? WHERE module_id = ?").run(module.items.length, moduleId);
+    }
+    module.items.forEach((item, position) => {
+      if (legacy && item.content === module.support) {
+        db.prepare("UPDATE items SET position = ?, title = ?, minutes = ? WHERE id = ?")
+          .run(position + 1, item.title, item.minutes, legacy.item_id);
+      } else {
+        insertItem.run(moduleId, position + 1, item.kind, item.title, item.minutes, item.content);
+      }
+    });
+  });
+  finish(course.id);
 }
 
 // Quand le contenu du cours change (CONTENT_VERSION), la base existante est mise à jour :
@@ -364,7 +419,7 @@ function open() {
     seedDatabase(db);
     seedCommunauteNumerique(db);
     syncCommunauteNumerique(db);
-    seedPublishedCourse(db, uiux.COURSE, uiux.buildModules);
+    seedDesignUiUx(db);
     db.exec("COMMIT");
   } catch (err) {
     db.exec("ROLLBACK");

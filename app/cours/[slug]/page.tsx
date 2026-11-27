@@ -36,6 +36,7 @@ export default async function CoursePage({ params }: Props) {
   const done = user ? completedItemIds(user.id, course.id) : new Set<number>();
   const saved = user ? isSaved(user.id, course.id) : false;
   const allItems = modules.flatMap((m) => m.items);
+  const courseCompleted = !!enrollment?.completed_at && done.size === allItems.length;
   const nextItem = allItems.find((i) => !done.has(i.id)) ?? allItems[0];
   const myReview = user ? reviews.find((r) => r.user_id === user.id) : undefined;
   const similar = searchCourses({ domain: course.domain_slug }).filter((c) => c.id !== course.id).slice(0, 4);
@@ -71,11 +72,11 @@ export default async function CoursePage({ params }: Props) {
           <aside className="self-start rounded-card border border-hairline bg-white p-6 shadow-sm">
             {enrollment ? (
               <>
-                <p className="text-sm font-medium text-brand-700">{enrollment.completed_at ? "Cours terminé 🎉" : "Vous suivez ce cours"}</p>
+                <p className="text-sm font-medium text-brand-700">{courseCompleted ? "Cours terminé 🎉" : "Vous suivez ce cours"}</p>
                 <div className="my-3"><ProgressBar value={(done.size / allItems.length) * 100} /></div>
                 <p className="mb-4 text-xs text-ink-soft">{done.size}/{allItems.length} éléments terminés</p>
                 <Link href={`/cours/${course.slug}/apprendre/${nextItem.id}`} className="btn-primary w-full">
-                  {enrollment.completed_at ? "Revoir le cours" : done.size ? "Continuer" : "Commencer"}
+                  {courseCompleted ? "Revoir le cours" : done.size ? "Continuer" : "Commencer"}
                 </Link>
                 {enrollment.certificate_code && (
                   <Link href={`/certificats/${enrollment.certificate_code}`} className="btn-outline mt-2 w-full">Voir mon certificat</Link>

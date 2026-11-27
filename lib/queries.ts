@@ -206,7 +206,7 @@ export function myCourses(userId: number): MyCourse[] {
       userId,
       r.course_id,
     );
-    return { ...cards.find((c) => c.id === r.course_id)!, ...counts, completed_at: r.completed_at, next_item_id: next?.id ?? null };
+    return { ...cards.find((c) => c.id === r.course_id)!, ...counts, completed_at: next ? null : r.completed_at, next_item_id: next?.id ?? null };
   });
 }
 
