@@ -4,6 +4,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import * as seed from "./seed-data";
 import * as cn from "./courses/communaute-numerique";
+import * as uiux from "./courses/design-ui-ux";
 
 // En production, placez la base hors du dossier déployé (DICAMPUS_DB_PATH) : un redéploiement ne doit pas l'effacer.
 const DB_PATH = process.env.DICAMPUS_DB_PATH || path.join(process.cwd(), "data", "dicampus.db");
@@ -266,8 +267,21 @@ function seedDatabase(db: DatabaseSync) {
 
 // Ajouté après coup : inséré dans les bases existantes s'il n'y est pas encore.
 function seedCommunauteNumerique(db: DatabaseSync) {
-  if (db.prepare("SELECT 1 FROM courses WHERE slug = ?").get(cn.COURSE.slug)) return;
-  const c = cn.COURSE;
+  seedPublishedCourse(db, cn.COURSE, cn.buildModules, (courseId) => {
+    const e = cn.EXAM;
+    db.prepare("INSERT INTO exams (course_id, title, duration_minutes, penalty_minutes, max_switches, questions) VALUES (?, ?, ?, ?, ?, ?)")
+      .run(courseId, e.title, e.durationMinutes, e.penaltyMinutes, e.maxSwitches, JSON.stringify(e.questions));
+    db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('communaute-numerique', ?)").run(String(cn.CONTENT_VERSION));
+  });
+}
+
+function seedPublishedCourse(
+  db: DatabaseSync,
+  c: Omit<seed.SeedCourse, "modules" | "level"> & { level: string },
+  buildModules: () => { title: string; summary: string; items: { kind: string; title: string; minutes: number; content: string }[] }[],
+  afterInsert?: (courseId: number | bigint) => void,
+) {
+  if (db.prepare("SELECT 1 FROM courses WHERE slug = ?").get(c.slug)) return;
   const id = (table: string, slug: string) => (db.prepare(`SELECT id FROM ${table} WHERE slug = ?`).get(slug) as { id: number }).id;
   const instructor = db.prepare("SELECT id FROM instructors WHERE name = ?").get(c.instructor) as { id: number };
   db.exec("SAVEPOINT seed");
@@ -281,14 +295,11 @@ function seedCommunauteNumerique(db: DatabaseSync) {
     ).lastInsertRowid;
     const insertModule = db.prepare("INSERT INTO modules (course_id, position, title, summary) VALUES (?, ?, ?, ?)");
     const insertItem = db.prepare("INSERT INTO items (module_id, position, kind, title, minutes, content) VALUES (?, ?, ?, ?, ?, ?)");
-    cn.buildModules().forEach((m, mi) => {
+    buildModules().forEach((m, mi) => {
       const moduleId = insertModule.run(courseId, mi + 1, m.title, m.summary).lastInsertRowid;
       m.items.forEach((it, ii) => insertItem.run(moduleId, ii + 1, it.kind, it.title, it.minutes, it.content));
     });
-    const e = cn.EXAM;
-    db.prepare("INSERT INTO exams (course_id, title, duration_minutes, penalty_minutes, max_switches, questions) VALUES (?, ?, ?, ?, ?, ?)")
-      .run(courseId, e.title, e.durationMinutes, e.penaltyMinutes, e.maxSwitches, JSON.stringify(e.questions));
-    db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('communaute-numerique', ?)").run(String(cn.CONTENT_VERSION));
+    afterInsert?.(courseId);
     db.exec("RELEASE seed");
   } catch (err) {
     db.exec("ROLLBACK TO seed; RELEASE seed");
@@ -353,6 +364,7 @@ function open() {
     seedDatabase(db);
     seedCommunauteNumerique(db);
     syncCommunauteNumerique(db);
+    seedPublishedCourse(db, uiux.COURSE, uiux.buildModules);
     db.exec("COMMIT");
   } catch (err) {
     db.exec("ROLLBACK");

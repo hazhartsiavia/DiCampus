@@ -8,6 +8,7 @@ import { RichText } from "@/components/rich-text";
 import { TpSubmission } from "@/components/tp";
 import { ProgressBar, itemIcon, itemLabel } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
+import { getSupportUrl } from "@/lib/courses/design-ui-ux";
 import { getExamForCourse } from "@/lib/exams";
 import { completedItemIds, getCourse, getEnrollment, getModules, parseQuiz } from "@/lib/queries";
 import { videoEmbed } from "@/lib/teaching";
@@ -48,6 +49,7 @@ export default async function LearnPage({ params }: Props) {
   const complete = preview ? undefined : completeItem.bind(null, item.id, slug, next?.id ?? null);
   const exam = getExamForCourse(course.id);
   const embed = item.kind === "video" ? videoEmbed(item.video_url) : null;
+  const supportUrl = item.kind === "reading" ? getSupportUrl(slug, item.content) : null;
   const submission = item.kind === "tp" ? getSubmission(item.id, user.id) ?? null : null;
 
   return (
@@ -118,7 +120,20 @@ export default async function LearnPage({ params }: Props) {
               )}
             </>
           )}
-          {item.kind === "reading" && <RichText text={item.content} className="max-w-3xl" />}
+          {item.kind === "reading" && (
+            supportUrl ? (
+              <div className="space-y-4">
+                <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                  Ouvrir le support PDF
+                </a>
+                <iframe
+                  src={supportUrl}
+                  title={item.title}
+                  className="hidden h-[75vh] w-full rounded-card border border-hairline md:block"
+                />
+              </div>
+            ) : <RichText text={item.content} className="max-w-3xl" />
+          )}
           {item.kind === "tp" && (
             <div className="max-w-3xl space-y-8">
               <RichText text={item.content} />
