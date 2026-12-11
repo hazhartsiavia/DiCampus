@@ -9,6 +9,7 @@ import { TpSubmission } from "@/components/tp";
 import { ProgressBar, itemIcon, itemLabel } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { getSupportUrl } from "@/lib/courses/design-ui-ux";
+import { isResearchExam } from "@/lib/courses/outils-methodologiques-recherche";
 import { getExamForCourse } from "@/lib/exams";
 import { completedItemIds, getCourse, getEnrollment, getModules, parseQuiz } from "@/lib/queries";
 import { videoEmbed } from "@/lib/teaching";
@@ -51,6 +52,7 @@ export default async function LearnPage({ params }: Props) {
   const embed = item.kind === "video" ? videoEmbed(item.video_url) : null;
   const supportUrl = item.kind === "reading" ? getSupportUrl(slug, item.content) : null;
   const submission = item.kind === "tp" ? getSubmission(item.id, user.id) ?? null : null;
+  const writtenExam = isResearchExam(slug, item.kind);
 
   return (
     <div className="container-page grid gap-8 py-8 lg:grid-cols-[300px_1fr]">
@@ -87,7 +89,7 @@ export default async function LearnPage({ params }: Props) {
             )}
           </div>
         )}
-        <p className="text-sm font-medium text-brand">{currentModule.title} · {itemLabel(item.kind)} · {item.minutes} min</p>
+        <p className="text-sm font-medium text-brand">{writtenExam ? "Examen écrit" : `${currentModule.title} · ${itemLabel(item.kind)}`} · {item.minutes} min</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{item.title}</h1>
 
         <div className="mt-8">
@@ -139,6 +141,7 @@ export default async function LearnPage({ params }: Props) {
               <RichText text={item.content} />
               <TpSubmission
                 itemId={item.id}
+                writtenExam={writtenExam}
                 action={preview ? undefined : submitTp.bind(null, item.id, slug)}
                 submission={submission && {
                   text: submission.text, link: submission.link, submitted_at: submission.submitted_at,

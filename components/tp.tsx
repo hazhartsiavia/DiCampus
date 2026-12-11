@@ -13,12 +13,13 @@ function formatDate(iso: string) {
 }
 
 /** Zone de rendu du TP côté élève : brouillon dans le navigateur, rendu modifiable jusqu'à la correction. */
-export function TpSubmission({ itemId, action, submission }: { itemId: number; action?: Action; submission: SubmissionView }) {
+export function TpSubmission({ itemId, action, submission, writtenExam = false }: { itemId: number; action?: Action; submission: SubmissionView; writtenExam?: boolean }) {
   const storageKey = `dicampus-tp-${itemId}`;
   const [state, formAction, pending] = useActionState(action ?? (async () => undefined), undefined);
   const [text, setText] = useState(submission?.text ?? "");
   const [link, setLink] = useState(submission?.link ?? "");
   const graded = submission?.grade != null;
+  const work = writtenExam ? "Ma copie" : "Mon rendu";
 
   // Brouillon local tant que rien n'a été rendu.
   useEffect(() => {
@@ -39,11 +40,11 @@ export function TpSubmission({ itemId, action, submission }: { itemId: number; a
     return (
       <div className="space-y-4">
         <div className="rounded-card bg-brand-50 p-6">
-          <p className="font-bold text-brand-800">TP en cours de correction</p>
-          <p className="mt-1 text-sm text-ink-soft">Votre enseignant est en train de corriger ce TP. La note apparaîtra ici dès qu&apos;elle sera validée.</p>
+          <p className="font-bold text-brand-800">{writtenExam ? "Examen en cours de correction" : "TP en cours de correction"}</p>
+          <p className="mt-1 text-sm text-ink-soft">Votre note apparaîtra ici dès qu&apos;elle sera validée par l&apos;enseignant.</p>
         </div>
         <details className="rounded-card border border-hairline p-5">
-          <summary className="cursor-pointer font-medium">Mon rendu · {formatDate(submission.submitted_at)}</summary>
+          <summary className="cursor-pointer font-medium">{work} · {formatDate(submission.submitted_at)}</summary>
           <p className="mt-3 whitespace-pre-line text-sm leading-relaxed">{submission.text}</p>
           {submission.link && <a href={submission.link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-brand underline">{submission.link}</a>}
         </details>
@@ -56,7 +57,7 @@ export function TpSubmission({ itemId, action, submission }: { itemId: number; a
       <div className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4 rounded-card bg-brand p-6 text-white">
           <div>
-            <p className="text-xs text-white/60">TP corrigé</p>
+            <p className="text-xs text-white/60">{writtenExam ? "Examen corrigé" : "TP corrigé"}</p>
             <p className="mt-1 text-5xl font-medium tracking-tight">{submission.grade!.toLocaleString("fr-FR")}<span className="text-2xl text-white/60">/20</span></p>
           </div>
           <p className="text-sm text-white/70">Rendu le {formatDate(submission.submitted_at)}</p>
@@ -68,7 +69,7 @@ export function TpSubmission({ itemId, action, submission }: { itemId: number; a
           </div>
         )}
         <details className="rounded-card border border-hairline p-5">
-          <summary className="cursor-pointer font-medium">Mon rendu</summary>
+          <summary className="cursor-pointer font-medium">{work}</summary>
           <p className="mt-3 whitespace-pre-line text-sm leading-relaxed">{submission.text}</p>
           {submission.link && <a href={submission.link} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-brand underline">{submission.link}</a>}
         </details>
@@ -79,7 +80,7 @@ export function TpSubmission({ itemId, action, submission }: { itemId: number; a
   return (
     <form action={formAction} className="space-y-4 rounded-card bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold tracking-tight">Mon rendu</h2>
+        <h2 className="text-xl font-bold tracking-tight">{work}</h2>
         {submission && <span className="rounded-pill bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">Rendu le {formatDate(submission.submitted_at)} · en attente de correction</span>}
       </div>
       <textarea
@@ -91,7 +92,7 @@ export function TpSubmission({ itemId, action, submission }: { itemId: number; a
         placeholder="Rédigez votre travail ici. Votre brouillon est gardé dans ce navigateur tant que vous n'avez pas rendu."
         disabled={!action}
       />
-      <label className="block">
+      {!writtenExam && <label className="block">
         <span className="text-xs font-medium text-ink-soft">Lien (facultatif)</span>
         <input
           name="link"
@@ -102,12 +103,12 @@ export function TpSubmission({ itemId, action, submission }: { itemId: number; a
           placeholder="https://… (document Google, dossier Drive avec vos captures floutées…)"
           disabled={!action}
         />
-      </label>
+      </label>}
       {state?.error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{state.error}</p>}
-      {state && !state.error && <p className="rounded-xl bg-brand-50 p-3 text-sm text-brand-800">TP rendu. Vous pouvez encore le modifier tant qu&apos;il n&apos;est pas corrigé.</p>}
+      {state && !state.error && <p className="rounded-xl bg-brand-50 p-3 text-sm text-brand-800">{writtenExam ? "Copie remise. Elle reste modifiable jusqu’au début de la correction." : "TP rendu. Vous pouvez encore le modifier tant qu’il n’est pas corrigé."}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-ink-soft">{text.trim().length.toLocaleString("fr-FR")} caractères</span>
-        <button className="btn-primary" disabled={pending || !action}>{pending ? "Envoi…" : submission ? "Mettre à jour mon rendu" : "Rendre le TP"}</button>
+        <button className="btn-primary" disabled={pending || !action}>{pending ? "Envoi…" : writtenExam ? (submission ? "Mettre à jour ma copie" : "Remettre ma copie") : (submission ? "Mettre à jour mon rendu" : "Rendre le TP")}</button>
       </div>
       {!action && <p className="text-xs text-ink-soft">Aperçu enseignant : le rendu est désactivé.</p>}
     </form>

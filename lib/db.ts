@@ -5,6 +5,7 @@ import path from "node:path";
 import * as seed from "./seed-data";
 import * as cn from "./courses/communaute-numerique";
 import * as uiux from "./courses/design-ui-ux";
+import * as research from "./courses/outils-methodologiques-recherche";
 
 // En production, placez la base hors du dossier déployé (DICAMPUS_DB_PATH) : un redéploiement ne doit pas l'effacer.
 const DB_PATH = process.env.DICAMPUS_DB_PATH || path.join(process.cwd(), "data", "dicampus.db");
@@ -420,6 +421,7 @@ function open() {
     seedCommunauteNumerique(db);
     syncCommunauteNumerique(db);
     seedDesignUiUx(db);
+    seedPublishedCourse(db, research.COURSE, research.buildModules);
     db.exec("COMMIT");
   } catch (err) {
     db.exec("ROLLBACK");

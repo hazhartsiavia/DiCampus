@@ -6,6 +6,7 @@ import { Mark } from "@/components/icons";
 import { ReviewForm } from "@/components/review-form";
 import { CourseGrid, ProgressBar, Stars, itemIcon, itemLabel } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
+import { isResearchExam } from "@/lib/courses/outils-methodologiques-recherche";
 import { getAttempt, getExamForCourse } from "@/lib/exams";
 import {
   completedItemIds, getCourse, getEnrollment, getModules, getReviews, isSaved,
@@ -85,7 +86,7 @@ export default async function CoursePage({ params }: Props) {
             ) : (
               <>
                 <p className="text-2xl font-medium">Gratuit</p>
-                <p className="mb-4 text-sm text-ink-soft">Accès complet aux vidéos, lectures, quiz et au certificat.</p>
+                <p className="mb-4 text-sm text-ink-soft">{allItems.some((item) => isResearchExam(slug, item.kind)) ? "Inscrivez-vous pour accéder au sujet et remettre votre copie." : "Accès complet aux vidéos, lectures, quiz et au certificat."}</p>
                 <form action={enroll.bind(null, course.id, course.slug)}>
                   <button className="btn-primary w-full">S&apos;inscrire au cours</button>
                 </form>
@@ -176,7 +177,7 @@ export default async function CoursePage({ params }: Props) {
                         ) : (
                           <span className="flex-1">{i.title}</span>
                         )}
-                        <span className="text-xs text-ink-soft">{itemLabel(i.kind)} · {i.minutes} min</span>
+                        <span className="text-xs text-ink-soft">{isResearchExam(slug, i.kind) ? "Examen écrit" : itemLabel(i.kind)} · {i.minutes} min</span>
                       </li>
                     ))}
                   </ul>
