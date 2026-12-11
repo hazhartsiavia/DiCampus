@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import {
   getAttempt, getAttemptById, getExamById, getExamForCourse, recordTabSwitch, refreshAttempt, saveAnswers, startAttempt, submitAttempt,
-  type Attempt, type Exam,
+  type Attempt, type Exam, type ExamAnswers,
 } from "@/lib/exams";
 import { getCourse, getEnrollment } from "@/lib/queries";
 
@@ -52,17 +52,17 @@ async function ownAttempt(attemptId: number): Promise<{ exam: Exam; attempt: Att
   return { exam, attempt: refreshAttempt(exam, attempt) };
 }
 
-export async function reportTabSwitch(attemptId: number): Promise<ExamState> {
+export async function reportTabSwitch(attemptId: number, answers: ExamAnswers): Promise<ExamState> {
   const { exam, attempt } = await ownAttempt(attemptId);
-  return stateOf(recordTabSwitch(exam, attempt));
+  return stateOf(recordTabSwitch(exam, saveAnswers(exam, attempt, answers)));
 }
 
-export async function saveExamAnswers(attemptId: number, answers: Record<string, number>): Promise<ExamState> {
+export async function saveExamAnswers(attemptId: number, answers: ExamAnswers): Promise<ExamState> {
   const { exam, attempt } = await ownAttempt(attemptId);
   return stateOf(saveAnswers(exam, attempt, answers));
 }
 
-export async function submitExam(attemptId: number, answers: Record<string, number>): Promise<ExamState> {
+export async function submitExam(attemptId: number, answers: ExamAnswers): Promise<ExamState> {
   const { exam, attempt } = await ownAttempt(attemptId);
   return stateOf(submitAttempt(exam, attempt, answers));
 }

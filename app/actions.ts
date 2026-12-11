@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSession, destroySession, getCurrentUser, hashPassword, requireUser, verifyPassword } from "@/lib/auth";
+import { isResearchExam } from "@/lib/courses/outils-methodologiques-recherche";
 import { one, run } from "@/lib/db";
 import { firstItemId, getEnrollment, markItemComplete } from "@/lib/queries";
 import { STUDY_LEVELS } from "@/lib/seed-data";
@@ -63,7 +64,9 @@ export async function enroll(courseId: number, slug: string) {
   if (!one("SELECT 1 FROM courses WHERE id = ? AND status = 'published'", courseId)) redirect(`/cours/${slug}`);
   run("INSERT OR IGNORE INTO enrollments (user_id, course_id) VALUES (?, ?)", user.id, courseId);
   revalidatePath("/", "layout");
-  redirect(`/cours/${slug}/apprendre/${firstItemId(courseId)}`);
+  if (isResearchExam(slug, "tp")) redirect(`/cours/${slug}/examen`);
+  const itemId = firstItemId(courseId);
+  redirect(itemId ? `/cours/${slug}/apprendre/${itemId}` : `/cours/${slug}`);
 }
 
 export async function toggleSave(courseId: number, slug: string) {
@@ -84,11 +87,12 @@ export async function completeItem(itemId: number, slug: string, nextItemId: num
 
 export async function submitTp(itemId: number, slug: string, _: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser(`/cours/${slug}`);
-  const item = one<{ course_id: number; status: string }>(
-    "SELECT m.course_id, c.status FROM items i JOIN modules m ON m.id = i.module_id JOIN courses c ON c.id = m.course_id WHERE i.id = ? AND i.kind = 'tp'",
+  const item = one<{ course_id: number; status: string; slug: string }>(
+    "SELECT m.course_id, c.status, c.slug FROM items i JOIN modules m ON m.id = i.module_id JOIN courses c ON c.id = m.course_id WHERE i.id = ? AND i.kind = 'tp'",
     itemId,
   );
   if (!item || item.status !== "published" || !getEnrollment(user.id, item.course_id)) return { error: "Inscrivez-vous au cours pour rendre ce TP." };
+  if (isResearchExam(item.slug, "tp")) return { error: "Ouvrez l’examen surveillé depuis la page du cours." };
   if (getSubmission(itemId, user.id)?.grade != null) return { error: "Ce TP est en cours de correction ou corrigé : il ne peut plus être modifié." };
   const text = String(formData.get("text") ?? "").trim();
   const link = safeLink(String(formData.get("link") ?? "").trim());

@@ -149,6 +149,7 @@ const ADDED_COLUMNS: [table: string, column: string, definition: string][] = [
   ["instructors", "user_id", "INTEGER REFERENCES users(id)"],
   ["items", "video_url", "TEXT"],
   ["exams", "is_open", "INTEGER NOT NULL DEFAULT 1"],
+  ["exams", "written_questions", "TEXT NOT NULL DEFAULT '[]'"],
   // Profil demandé à l'inscription (vide pour les comptes créés avant).
   ["users", "first_name", "TEXT"],
   ["users", "last_name", "TEXT"],
@@ -306,11 +307,17 @@ function seedPublishedCourse(
   }
 }
 
-function seedExam(db: DatabaseSync, courseId: number | bigint, exam: typeof cn.EXAM) {
+function seedExam(db: DatabaseSync, courseId: number | bigint, exam: typeof cn.EXAM & { written?: { question: string; section: string; context?: string }[] }) {
   db.prepare(
-    `INSERT INTO exams (course_id, title, duration_minutes, penalty_minutes, max_switches, questions)
-     VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(course_id) DO NOTHING`,
-  ).run(courseId, exam.title, exam.durationMinutes, exam.penaltyMinutes, exam.maxSwitches, JSON.stringify(exam.questions));
+    `INSERT INTO exams (course_id, title, duration_minutes, penalty_minutes, max_switches, questions, written_questions)
+     VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(course_id) DO NOTHING`,
+  ).run(courseId, exam.title, exam.durationMinutes, exam.penaltyMinutes, exam.maxSwitches, JSON.stringify(exam.questions), JSON.stringify(exam.written ?? []));
+}
+
+function seedResearchExam(db: DatabaseSync) {
+  seedPublishedCourse(db, research.COURSE, () => [], (courseId) => seedExam(db, courseId, research.EXAM));
+  const course = db.prepare("SELECT id FROM courses WHERE slug = ?").get(research.COURSE.slug) as { id: number };
+  seedExam(db, course.id, research.EXAM);
 }
 
 // Exécuté dans la transaction d'ouverture, avec les autres migrations du catalogue.
@@ -421,7 +428,7 @@ function open() {
     seedCommunauteNumerique(db);
     syncCommunauteNumerique(db);
     seedDesignUiUx(db);
-    seedPublishedCourse(db, research.COURSE, research.buildModules);
+    seedResearchExam(db);
     db.exec("COMMIT");
   } catch (err) {
     db.exec("ROLLBACK");

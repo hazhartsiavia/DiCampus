@@ -29,6 +29,7 @@ export default async function CoursePage({ params }: Props) {
   // Un brouillon n'est visible que de son auteur et des administrateurs.
   if (course.status !== "published" && !(user && (course.owner_id === user.id || user.isAdmin))) notFound();
   const exam = getExamForCourse(course.id);
+  const examOnly = !!exam?.written.length;
   const examAttempt = exam && user ? getAttempt(exam.id, user.id) : undefined;
   const modules = getModules(course.id);
   const reviews = getReviews(course.id);
@@ -71,7 +72,7 @@ export default async function CoursePage({ params }: Props) {
           </div>
 
           <aside className="self-start rounded-card border border-hairline bg-white p-6 shadow-sm">
-            {enrollment ? (
+            {enrollment && !examOnly ? (
               <>
                 <p className="text-sm font-medium text-brand-700">{courseCompleted ? "Cours terminé 🎉" : "Vous suivez ce cours"}</p>
                 <div className="my-3"><ProgressBar value={(done.size / allItems.length) * 100} /></div>
@@ -83,10 +84,10 @@ export default async function CoursePage({ params }: Props) {
                   <Link href={`/certificats/${enrollment.certificate_code}`} className="btn-outline mt-2 w-full">Voir mon certificat</Link>
                 )}
               </>
-            ) : (
+            ) : !enrollment && (
               <>
                 <p className="text-2xl font-medium">Gratuit</p>
-                <p className="mb-4 text-sm text-ink-soft">{allItems.some((item) => isResearchExam(slug, item.kind)) ? "Inscrivez-vous pour accéder au sujet et remettre votre copie." : "Accès complet aux vidéos, lectures, quiz et au certificat."}</p>
+                <p className="mb-4 text-sm text-ink-soft">{examOnly ? "Inscrivez-vous pour accéder à l’examen surveillé." : "Accès complet aux vidéos, lectures, quiz et au certificat."}</p>
                 <form action={enroll.bind(null, course.id, course.slug)}>
                   <button className="btn-primary w-full">S&apos;inscrire au cours</button>
                 </form>
@@ -99,14 +100,14 @@ export default async function CoursePage({ params }: Props) {
               <Link href={`/cours/${course.slug}/examen`} className="mt-4 block rounded-card bg-brand p-4 text-white">
                 <span className="text-xs text-white/60">Examen final</span>
                 <span className="mt-1 block font-medium">
-                  {examAttempt?.score != null ? `Votre note : ${examAttempt.score.toLocaleString("fr-FR")}/20` : `${exam.duration_minutes} min · ${exam.questions.length} questions · surveillé`}
+                  {examAttempt?.score != null ? `Votre note : ${examAttempt.score.toLocaleString("fr-FR")}/20` : `${exam.duration_minutes} min · ${exam.questions.length + exam.written.length} questions · surveillé`}
                 </span>
               </Link>
             )}
             <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-hairline pt-5 text-sm">
               <div><dt className="text-ink-soft">Niveau</dt><dd className="font-medium">{course.level}</dd></div>
               <div><dt className="text-ink-soft">Durée</dt><dd className="font-medium">{course.hours} h environ</dd></div>
-              <div><dt className="text-ink-soft">Modules</dt><dd className="font-medium">{modules.length}</dd></div>
+              {!examOnly && <div><dt className="text-ink-soft">Modules</dt><dd className="font-medium">{modules.length}</dd></div>}
               <div><dt className="text-ink-soft">Langue</dt><dd className="font-medium">Français</dd></div>
             </dl>
           </aside>
@@ -115,7 +116,7 @@ export default async function CoursePage({ params }: Props) {
 
       <nav className="no-print sticky top-[4.5rem] z-20 border-b border-hairline bg-white/95 backdrop-blur lg:top-24">
         <div className="container-page flex gap-6 overflow-x-auto text-sm font-medium">
-          {[["a-propos", "À propos"], ["modules", "Modules"], ["equipe", "Équipe"], ["avis", "Avis"]].map(([id, label]) => (
+          {[["a-propos", "À propos"], ...(!examOnly ? [["modules", "Modules"]] : []), ["equipe", "Équipe"], ["avis", "Avis"]].map(([id, label]) => (
             <a key={id} href={`#${id}`} className="whitespace-nowrap border-b-2 border-transparent py-3 hover:border-brand-700 hover:text-brand-700">{label}</a>
           ))}
         </div>
@@ -149,7 +150,7 @@ export default async function CoursePage({ params }: Props) {
           )}
         </section>
 
-        <section id="modules" className="scroll-mt-40">
+        {!examOnly && <section id="modules" className="scroll-mt-40">
           <h2 className="text-2xl font-bold">Il y a {modules.length} modules dans ce cours</h2>
           <p className="mt-1 text-sm text-ink-soft">{allItems.length} éléments · environ {Math.round(totalMinutes / 6) / 10} h de contenu guidé</p>
           <div className="mt-5 divide-y divide-hairline rounded-xl border border-hairline">
@@ -185,7 +186,7 @@ export default async function CoursePage({ params }: Props) {
               );
             })}
           </div>
-        </section>
+        </section>}
 
         <section id="equipe" className="scroll-mt-40">
           <h2 className="text-2xl font-bold">Équipe pédagogique et établissement</h2>

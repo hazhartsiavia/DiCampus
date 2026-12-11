@@ -6,13 +6,16 @@ export type Exam = {
   id: number; course_id: number; title: string; duration_minutes: number; penalty_minutes: number; max_switches: number; questions: QuizQuestion[];
   /** 1 : les élèves peuvent commencer l'examen ; 0 : fermé (une copie déjà commencée peut être terminée). */
   is_open: number;
+  written: WrittenQuestion[];
 };
 
+export type WrittenQuestion = { question: string; section: string; context?: string };
+export type ExamAnswers = Record<string, number | string>;
 export type AttemptStatus = "in_progress" | "submitted" | "expired" | "terminated";
 
 export type Attempt = {
   id: number; exam_id: number; user_id: number; started_at: string; deadline_at: string; finished_at: string | null;
-  status: AttemptStatus; switches: number; layout: Layout; answers: Record<string, number>;
+  status: AttemptStatus; switches: number; layout: Layout; answers: ExamAnswers;
   correct: number | null; total: number | null; score: number | null; events: { type: string; at: string }[];
 };
 
@@ -26,14 +29,18 @@ function parseAttempt(row: AttemptRow | undefined): Attempt | undefined {
   return { ...row, layout: JSON.parse(row.layout), answers: JSON.parse(row.answers), events: JSON.parse(row.events) };
 }
 
+type ExamRow = Omit<Exam, "questions" | "written"> & { questions: string; written_questions: string };
+
+function parseExam(row: ExamRow | undefined): Exam | undefined {
+  return row ? { ...row, questions: JSON.parse(row.questions), written: JSON.parse(row.written_questions) } : undefined;
+}
+
 export function getExamForCourse(courseId: number): Exam | undefined {
-  const row = one<Omit<Exam, "questions"> & { questions: string }>("SELECT * FROM exams WHERE course_id = ?", courseId);
-  return row ? { ...row, questions: JSON.parse(row.questions) } : undefined;
+  return parseExam(one<ExamRow>("SELECT * FROM exams WHERE course_id = ?", courseId));
 }
 
 export function getExamById(examId: number): Exam | undefined {
-  const row = one<Omit<Exam, "questions"> & { questions: string }>("SELECT * FROM exams WHERE id = ?", examId);
-  return row ? { ...row, questions: JSON.parse(row.questions) } : undefined;
+  return parseExam(one<ExamRow>("SELECT * FROM exams WHERE id = ?", examId));
 }
 
 export function getAttempt(examId: number, userId: number) {
@@ -57,7 +64,7 @@ export function startAttempt(exam: Exam, userId: number) {
   const now = Date.now();
   const layout: Layout = shuffle(exam.questions.length).map((q) => ({ q, opts: shuffle(exam.questions[q].options.length) }));
   run(
-    "INSERT INTO exam_attempts (exam_id, user_id, started_at, deadline_at, layout) VALUES (?, ?, ?, ?, ?)",
+    "INSERT INTO exam_attempts (exam_id, user_id, started_at, deadline_at, layout) VALUES (?, ?, ?, ?, ?) ON CONFLICT(exam_id, user_id) DO NOTHING",
     exam.id, userId, new Date(now).toISOString(), new Date(now + exam.duration_minutes * 60_000).toISOString(), JSON.stringify(layout),
   );
   return getAttempt(exam.id, userId)!;
@@ -71,10 +78,10 @@ export function questionsForAttempt(exam: Exam, attempt: Attempt) {
 function grade(exam: Exam, attempt: Attempt) {
   const correct = attempt.layout.filter(({ q, opts }, i) => {
     const chosen = attempt.answers[i];
-    return chosen !== undefined && opts[chosen] === exam.questions[q].answer;
+    return typeof chosen === "number" && opts[chosen] === exam.questions[q].answer;
   }).length;
   const total = attempt.layout.length;
-  return { correct, total, score: Math.round((correct / total) * 20 * 100) / 100 };
+  return { correct, total, score: exam.written.length ? null : Math.round((correct / total) * 20 * 100) / 100 };
 }
 
 function finalize(exam: Exam, attempt: Attempt, status: Exclude<AttemptStatus, "in_progress">) {
@@ -93,11 +100,13 @@ export function refreshAttempt(exam: Exam, attempt: Attempt) {
 }
 
 function validAnswers(exam: Exam, attempt: Attempt, answers: Record<string, unknown>) {
-  const clean: Record<string, number> = {};
+  const clean: ExamAnswers = {};
   for (const [k, v] of Object.entries(answers)) {
     const i = Number(k);
+    if (String(i) !== k || !Number.isInteger(i)) continue;
     const slot = attempt.layout[i];
     if (slot && Number.isInteger(v) && (v as number) >= 0 && (v as number) < slot.opts.length) clean[String(i)] = v as number;
+    if (exam.written[i - attempt.layout.length] && typeof v === "string" && v.trim()) clean[k] = v.slice(0, 10_000);
   }
   return clean;
 }
@@ -139,9 +148,18 @@ export function deleteAttempt(attemptId: number) {
   run("DELETE FROM exam_attempts WHERE id = ?", attemptId);
 }
 
+export function gradeWrittenAttempt(exam: Exam, attemptId: number, points: number) {
+  if (!exam.written.length || !Number.isFinite(points) || points < 0 || points > 15) return;
+  run(
+    "UPDATE exam_attempts SET score = ROUND(correct * 0.5 + ?, 2) WHERE id = ? AND exam_id = ? AND status <> 'in_progress'",
+    points, attemptId, exam.id,
+  );
+}
+
 export type AttemptResult = {
   id: number; user_name: string; user_email: string; university: string | null; program: string | null; study_level: string | null; started_at: string; finished_at: string | null; deadline_at: string;
   status: AttemptStatus; switches: number; correct: number | null; total: number | null; score: number | null;
+  answers: ExamAnswers;
 };
 
 export function listAttempts(exam: Exam) {

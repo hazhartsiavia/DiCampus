@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isResearchExam } from "@/lib/courses/outils-methodologiques-recherche";
 import { setWeeklyGoal } from "@/app/actions";
 import { EmptyState, ProgressBar, Thumb } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
@@ -53,15 +54,17 @@ export default async function MyLearningPage({ searchParams }: { searchParams: P
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-ink-soft">{c.partner_name}</p>
                 <Link href={`/cours/${c.slug}`} className="font-medium hover:text-brand-700">{c.title}</Link>
-                <div className="mt-2 flex items-center gap-3">
+                {c.total > 0 && <div className="mt-2 flex items-center gap-3">
                   <div className="flex-1"><ProgressBar value={(c.done / c.total) * 100} /></div>
                   <span className="text-xs font-medium text-ink-soft">{Math.round((c.done / c.total) * 100)} %</span>
-                </div>
+                </div>}
               </div>
-              {c.completed_at ? (
+              {isResearchExam(c.slug, "tp") ? (
+                <Link href={`/cours/${c.slug}/examen`} className="btn-primary">Voir l’examen</Link>
+              ) : c.completed_at ? (
                 <Link href="/certificats" className="btn-outline">Certificat</Link>
               ) : (
-                <Link href={`/cours/${c.slug}/apprendre/${c.next_item_id}`} className="btn-primary">{c.done ? "Reprendre" : "Commencer"}</Link>
+                <Link href={c.next_item_id ? `/cours/${c.slug}/apprendre/${c.next_item_id}` : `/cours/${c.slug}`} className="btn-primary">{c.done ? "Reprendre" : "Commencer"}</Link>
               )}
             </div>
           ))}

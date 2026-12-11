@@ -49,13 +49,25 @@ Un enseignant constate que beaucoup d'étudiants de L2 de sa faculté arrivent s
 6. Sur les 80 enquêtés, 56 habitent à plus de 5 km. Calculez le pourcentage. Cela prouve-t-il que la distance cause les absences ? Justifiez. (1 point)
 7. Rédigez la référence APA du livre fictif *La recherche en pratique*, de Lala Andria, publié en 2020 par les Éditions Campus. (1 point)`;
 
-export function buildModules() {
-  return [{
-    title: "Épreuve écrite",
-    summary: "QCM, questions de cours et étude de cas.",
-    items: [{ kind: "tp", title: "Examen : Outils méthodologiques de recherche (L2)", minutes: 120, content: SUBJECT }],
-  }];
-}
+const [, quiz, theory, caseStudy] = SUBJECT.split(/^## Partie /m);
+const caseContext = caseStudy.split("\n\n")[1];
+const questions = (text: string) => Array.from(text.matchAll(/^\d+\. (.+)$/gm), ([, question]) => question);
+const answerKey = [1, 1, 0, 2, 1, 0, 0, 1, 2, 1];
+
+export const EXAM = {
+  title: "Examen final — Outils méthodologiques de recherche (L2)",
+  durationMinutes: 120,
+  penaltyMinutes: 10,
+  maxSwitches: 3,
+  questions: questions(quiz).map((line, index) => {
+    const [question, ...options] = line.split(/ : a\) | ; [bc]\) |; [bc]\) /);
+    return { question, options: options.map((option) => option.replace(/\.$/, "")), answer: answerKey[index] };
+  }),
+  written: [
+    ...questions(theory).map((question) => ({ question, section: "Partie II · Questions de cours" })),
+    ...questions(caseStudy).map((question) => ({ question, section: "Partie III · Étude de cas", context: caseContext })),
+  ],
+};
 
 export function isResearchExam(slug: string, kind: string) {
   return slug === COURSE.slug && kind === "tp";

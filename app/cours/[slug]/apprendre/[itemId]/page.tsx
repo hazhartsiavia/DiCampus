@@ -53,6 +53,7 @@ export default async function LearnPage({ params }: Props) {
   const supportUrl = item.kind === "reading" ? getSupportUrl(slug, item.content) : null;
   const submission = item.kind === "tp" ? getSubmission(item.id, user.id) ?? null : null;
   const writtenExam = isResearchExam(slug, item.kind);
+  if (writtenExam && exam && !canEdit && !submission) redirect(`/cours/${slug}/examen`);
 
   return (
     <div className="container-page grid gap-8 py-8 lg:grid-cols-[300px_1fr]">
@@ -142,7 +143,7 @@ export default async function LearnPage({ params }: Props) {
               <TpSubmission
                 itemId={item.id}
                 writtenExam={writtenExam}
-                action={preview ? undefined : submitTp.bind(null, item.id, slug)}
+                action={preview || (writtenExam && exam) ? undefined : submitTp.bind(null, item.id, slug)}
                 submission={submission && {
                   text: submission.text, link: submission.link, submitted_at: submission.submitted_at,
                   // Une note provisoire n'est jamais envoyée au navigateur de l'élève.

@@ -27,6 +27,7 @@ export default async function ExamPage({ params }: Props) {
         slug={slug}
         title={exam.title}
         questions={questionsForAttempt(exam, attempt)}
+        written={exam.written}
         initialAnswers={attempt.answers}
         initialState={{
           status: attempt.status,

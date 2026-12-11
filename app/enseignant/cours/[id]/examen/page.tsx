@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resetExamAttempt, setExamOpen } from "../../../actions";
+import { gradeExamCopy, resetExamAttempt, setExamOpen } from "../../../actions";
 import { profileLine } from "@/components/ui";
 import { requireTeacher } from "@/lib/auth";
 import { STATUS_LABELS, getExamForCourse, listAttempts } from "@/lib/exams";
@@ -37,7 +37,7 @@ export default async function ExamResultsPage({ params }: Props) {
       <Link href={`/enseignant/cours/${course.id}`} className="text-sm text-ink-soft hover:underline">← {course.title}</Link>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow">Examen final · {exam.duration_minutes} min · {exam.questions.length} questions</p>
+          <p className="eyebrow">Examen final · {exam.duration_minutes} min · {exam.questions.length + exam.written.length} questions</p>
           <h1 className="mt-4 text-5xl font-bold leading-[1.1] tracking-tight sm:text-6xl">Notes</h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -105,6 +105,25 @@ export default async function ExamResultsPage({ params }: Props) {
                   <td className="px-4 py-3 text-ink-soft">{formatDate(a.started_at)}</td>
                   <td className="px-4 py-3 text-ink-soft">{duration(a.started_at, a.finished_at)}</td>
                   <td className="px-4 py-3 text-right">
+                    {exam.written.length > 0 && a.status !== "in_progress" && (
+                      <details className="mb-3 min-w-56 text-left">
+                        <summary className="cursor-pointer font-medium text-brand">Corriger la copie</summary>
+                        <div className="mt-3 space-y-3">
+                          {exam.written.map((question, index) => (
+                            <div key={index}>
+                              <p className="font-medium">{question.question}</p>
+                              <p className="mt-1 whitespace-pre-wrap break-words text-ink-soft">{a.answers[exam.questions.length + index] || "Sans réponse"}</p>
+                            </div>
+                          ))}
+                          <p>QCM · {fmt((a.correct ?? 0) * 0.5)}/5</p>
+                          <form action={gradeExamCopy.bind(null, course.id, a.id)} className="space-y-2">
+                            <label className="block">Questions de cours /5 <input className="field" name="theory" type="number" min={0} max={5} step="0.01" required /></label>
+                            <label className="block">Étude de cas /10 <input className="field" name="caseStudy" type="number" min={0} max={10} step="0.01" required /></label>
+                            <button className="btn-primary">Publier la note sur 20</button>
+                          </form>
+                        </div>
+                      </details>
+                    )}
                     <form action={resetExamAttempt.bind(null, course.id, a.id)}>
                       <button className="text-xs text-ink-soft hover:text-red-700 hover:underline" title="Supprime cette copie : l'élève pourra repasser l'examen">
                         Autoriser à repasser
@@ -118,7 +137,7 @@ export default async function ExamResultsPage({ params }: Props) {
         </div>
       )}
       <p className="mt-4 text-xs text-ink-soft">
-        Règles : {exam.duration_minutes} min, −{exam.penalty_minutes} min par changement d&apos;onglet, arrêt au {exam.max_switches}<sup>e</sup>. Les copies dont le temps est écoulé sont notées automatiquement.
+        Règles : {exam.duration_minutes} min, −{exam.penalty_minutes} min par changement d&apos;onglet, arrêt au {exam.max_switches}<sup>e</sup>. {exam.written.length ? "Le QCM est corrigé automatiquement. Les réponses rédigées sont corrigées ici." : "Les copies dont le temps est écoulé sont notées automatiquement."}
       </p>
     </div>
   );

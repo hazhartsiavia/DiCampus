@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import type { FormState } from "@/app/actions";
 import { requireAdmin, requireTeacher, requireUser, type User } from "@/lib/auth";
 import { one, run, type QuizQuestion } from "@/lib/db";
+import { getExamForCourse, gradeWrittenAttempt } from "@/lib/exams";
 import { LEVELS } from "@/lib/seed-data";
 import {
   courseIdOfItem, courseIdOfModule, getEditableCourse, getTeacherRequest, instructorIdFor,
@@ -296,6 +297,18 @@ export async function lockAllTpGrades(courseId: number, itemId: number) {
 }
 
 // ---------- Examens ----------
+
+export async function gradeExamCopy(courseId: number, attemptId: number, formData: FormData) {
+  const user = await requireTeacher();
+  assertCourse(user, courseId);
+  const exam = getExamForCourse(courseId);
+  const entries = [text(formData, "theory"), text(formData, "caseStudy")];
+  const [theory, caseStudy] = entries.map(Number);
+  if (!exam || entries.some((entry) => !entry) || !Number.isFinite(theory) || !Number.isFinite(caseStudy)
+    || theory < 0 || theory > 5 || caseStudy < 0 || caseStudy > 10) return;
+  gradeWrittenAttempt(exam, attemptId, theory + caseStudy);
+  refresh();
+}
 
 export async function setExamOpen(courseId: number, open: boolean) {
   const user = await requireTeacher();

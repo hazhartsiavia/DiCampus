@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { reportTabSwitch, saveExamAnswers, submitExam, type ExamState } from "@/app/cours/[slug]/examen/actions";
+import type { ExamAnswers, WrittenQuestion } from "@/lib/exams";
 
 type Props = {
   attemptId: number;
   slug: string;
   title: string;
   questions: { question: string; options: string[] }[];
-  initialAnswers: Record<string, number>;
+  written: WrittenQuestion[];
+  initialAnswers: ExamAnswers;
   initialState: ExamState;
   penaltyMinutes: number;
   maxSwitches: number;
@@ -20,8 +22,10 @@ function formatTime(ms: number) {
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, initialState, penaltyMinutes, maxSwitches }: Props) {
-  const [answers, setAnswers] = useState<Record<string, number>>(initialAnswers);
+export function ExamRunner({ attemptId, slug, title, questions, written, initialAnswers, initialState, penaltyMinutes, maxSwitches }: Props) {
+  const [answers, setAnswers] = useState<ExamAnswers>(initialAnswers);
+  const questionCount = questions.length + written.length;
+  const mixed = written.length > 0;
   const [state, setState] = useState<ExamState>(initialState);
   const [current, setCurrent] = useState(0);
   const [now, setNow] = useState(() => Date.now());
@@ -70,26 +74,39 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
   // Changements d'onglet : chaque sortie de la page coûte du temps ; le dernier arrête l'examen.
   useEffect(() => {
     if (!running) return;
-    const onVisibility = async () => {
-      if (document.visibilityState === "hidden" && !hidden.current) {
+    const onLeave = async () => {
+      if (!hidden.current) {
         hidden.current = true;
         // Le serveur ignore aussi les doublons ; ce filtre évite un aller-retour inutile.
         if (Date.now() - lastSwitch.current < 2000) return;
         lastSwitch.current = Date.now();
         try {
-          const next = await reportTabSwitch(attemptId);
+          const next = await reportTabSwitch(attemptId, answersRef.current);
           apply(next);
           setWarning(next.switches);
         } catch {
           setSaveError(true);
         }
-      } else if (document.visibilityState === "visible") {
-        hidden.current = false;
       }
     };
+    const onReturn = () => {
+      if (document.visibilityState === "visible" && (!mixed || document.hasFocus())) hidden.current = false;
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") void onLeave();
+      else onReturn();
+    };
     document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [running, attemptId, apply]);
+    if (mixed) {
+      window.addEventListener("blur", onLeave);
+      window.addEventListener("focus", onReturn);
+    }
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", onLeave);
+      window.removeEventListener("focus", onReturn);
+    };
+  }, [running, attemptId, apply, mixed]);
 
   // Avertit avant de quitter la page pendant l'examen.
   useEffect(() => {
@@ -127,13 +144,13 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
     return (
       <div className="mx-auto max-w-2xl py-10 text-center">
         <p className={`eyebrow justify-center ${state.status === "terminated" ? "text-red-700 before:bg-red-600" : ""}`}>Examen terminé</p>
-        <h1 className="mt-4 text-5xl font-bold leading-[1.1] tracking-tight">Votre note</h1>
-        <p className="mt-8 text-[7rem] font-medium leading-none tracking-tight text-brand">
+        <h1 className="mt-4 text-5xl font-bold leading-[1.1] tracking-tight">{mixed ? "Copie enregistrée" : "Votre note"}</h1>
+        {state.score !== null && <p className="mt-8 text-[7rem] font-medium leading-none tracking-tight text-brand">
           {state.score?.toLocaleString("fr-FR")}<span className="text-4xl text-ink-soft">/20</span>
-        </p>
+        </p>}
         <p className="mt-4 text-ink-soft">{state.correct} bonne{(state.correct ?? 0) > 1 ? "s" : ""} réponse{(state.correct ?? 0) > 1 ? "s" : ""} sur {state.total}</p>
         <p className={`mx-auto mt-6 max-w-md rounded-card p-4 text-sm ${state.status === "terminated" ? "bg-red-50 text-red-800" : "bg-surface"}`}>
-          {reason} Votre enseignant a reçu votre note.
+          {reason} {mixed ? "La note finale sera disponible après correction des réponses rédigées." : "Votre enseignant a reçu votre note."}
         </p>
         <Link href={`/cours/${slug}`} className="btn-primary mt-8">Retour au cours</Link>
       </div>
@@ -141,6 +158,7 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
   }
 
   const q = questions[current];
+  const writtenQuestion = written[current - questions.length];
   const low = remaining < 5 * 60_000;
 
   return (
@@ -148,7 +166,7 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
       <div className="sticky top-2 z-30 flex flex-wrap items-center gap-4 rounded-card-lg bg-brand-deep px-5 py-4 text-white sm:px-8">
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs text-white/60">{title}</p>
-          <p className="text-sm text-white/80">{answeredCount}/{questions.length} réponses · enregistrement automatique{saveError ? " (connexion instable…)" : ""}</p>
+          <p className="text-sm text-white/80">{answeredCount}/{questionCount} réponses · enregistrement automatique{saveError ? " (connexion instable…)" : ""}</p>
         </div>
         <div className="flex items-center gap-2" aria-label={`${state.switches} changement(s) d'onglet sur ${maxSwitches}`}>
           {Array.from({ length: maxSwitches }, (_, i) => (
@@ -161,9 +179,23 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_16rem]">
         <section className="rounded-card-lg bg-surface p-6 sm:p-10">
-          <p className="text-sm font-medium text-brand">Question {current + 1} sur {questions.length}</p>
-          <h2 className="mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">{q.question}</h2>
-          <div className="mt-8 grid gap-3">
+          <p className="text-sm font-medium text-brand">Question {current + 1} sur {questionCount}{mixed && ` · ${writtenQuestion?.section ?? "Partie I · QCM"}`}</p>
+          {writtenQuestion?.context && <p className="mt-4 rounded-card bg-white p-4 text-sm leading-relaxed">{writtenQuestion.context}</p>}
+          <h2 className="mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">{q?.question ?? writtenQuestion.question}</h2>
+          {writtenQuestion ? (
+            <textarea
+              aria-label="Votre réponse"
+              className="field mt-8 select-text bg-white"
+              rows={8}
+              maxLength={10_000}
+              value={String(answers[current] ?? "")}
+              onChange={(event) => setAnswers((previous) => {
+                const next: ExamAnswers = { ...previous, [current]: event.target.value };
+                if (!event.target.value.trim()) delete next[current];
+                return next;
+              })}
+            />
+          ) : <div className="mt-8 grid gap-3">
             {q.options.map((opt, oi) => {
               const chosen = answers[current] === oi;
               return (
@@ -180,10 +212,10 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
                 </button>
               );
             })}
-          </div>
+          </div>}
           <div className="mt-8 flex justify-between gap-3">
             <button onClick={() => setCurrent((c) => Math.max(0, c - 1))} disabled={current === 0} className="btn-ghost disabled:opacity-40">← Précédente</button>
-            {current < questions.length - 1 ? (
+            {current < questionCount - 1 ? (
               <button onClick={() => setCurrent((c) => c + 1)} className="btn-primary">Suivante →</button>
             ) : (
               <button onClick={() => setConfirming(true)} className="btn-primary">Terminer</button>
@@ -195,7 +227,7 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
           <div className="rounded-card border border-hairline p-4">
             <p className="mb-3 text-xs font-medium text-ink-soft">Questions</p>
             <div className="grid grid-cols-5 gap-2">
-              {questions.map((_, i) => (
+              {Array.from({ length: questionCount }, (_, i) => (
                 <button
                   key={i}
                   onClick={() => setCurrent(i)}
@@ -208,7 +240,7 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
             </div>
           </div>
           <div className="rounded-card bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
-            Ne quittez pas cet onglet : chaque changement retire {penaltyMinutes} minutes. Au {maxSwitches}<sup>e</sup>, l&apos;examen s&apos;arrête et votre note est envoyée.
+            Ne quittez pas cet onglet : chaque changement retire {penaltyMinutes} minutes. Au {maxSwitches}<sup>e</sup>, l&apos;examen s&apos;arrête et votre copie est remise.
           </div>
         </aside>
       </div>
@@ -221,8 +253,8 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
                 <p className="eyebrow">Rendre la copie</p>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight">Terminer l&apos;examen ?</h2>
                 <p className="mt-3 text-ink-soft">
-                  Vous avez répondu à {answeredCount} question{answeredCount > 1 ? "s" : ""} sur {questions.length}.
-                  {answeredCount < questions.length ? " Les questions sans réponse compteront comme fausses." : ""} Vous ne pourrez plus modifier vos réponses.
+                  Vous avez répondu à {answeredCount} question{answeredCount > 1 ? "s" : ""} sur {questionCount}.
+                  {answeredCount < questionCount ? " Les questions sans réponse ne rapporteront aucun point." : ""} Vous ne pourrez plus modifier vos réponses.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button onClick={submit} disabled={busy} className="btn-primary">{busy ? "Envoi…" : "Rendre ma copie"}</button>
@@ -238,7 +270,7 @@ export function ExamRunner({ attemptId, slug, title, questions, initialAnswers, 
                 </p>
                 {warning !== null && warning === maxSwitches - 1 && (
                   <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm font-medium text-red-800">
-                    Dernier avertissement : au prochain changement d&apos;onglet, l&apos;examen sera arrêté et votre note envoyée.
+                    Dernier avertissement : au prochain changement d&apos;onglet, l&apos;examen sera arrêté et votre copie remise.
                   </p>
                 )}
                 <button onClick={() => setWarning(null)} className="btn-primary mt-6">J&apos;ai compris, reprendre</button>
